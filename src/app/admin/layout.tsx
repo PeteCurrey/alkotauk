@@ -263,13 +263,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" />
             <span>Open Public Store</span>
           </Link>
-          <Link
-            href="/api/admin/logout"
-            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-red-600 hover:bg-red-50 transition-colors"
+          <button
+            type="button"
+            onClick={async () => {
+              await fetch('/api/admin/logout', { method: 'POST' });
+              window.location.href = '/admin/login';
+            }}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-red-600 hover:bg-red-50 transition-colors text-left"
           >
             <LogOut className="h-3.5 w-3.5 text-[#94A3B8]" />
             <span>Sign Out</span>
-          </Link>
+          </button>
         </div>
       </aside>
 

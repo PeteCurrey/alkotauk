@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email, password }),
       });
       if (res.ok) {
-        router.push('/admin/dashboard');
+        window.location.href = '/admin/dashboard';
       } else {
         const data = await res.json();
         setError(data.error || 'Invalid credentials');

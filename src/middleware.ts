@@ -61,12 +61,15 @@ export async function middleware(req: NextRequest) {
 
     const token = req.cookies.get(COOKIE_NAME)?.value;
     if (!token) {
-      return NextResponse.redirect(new URL('/admin/login', req.url));
+      const response = NextResponse.redirect(new URL('/admin/login', req.url));
+      response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+      return response;
     }
 
     const payload = await verifyToken(token);
     if (!payload) {
       const response = NextResponse.redirect(new URL('/admin/login', req.url));
+      response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
       response.cookies.delete(COOKIE_NAME);
       return response;
     }

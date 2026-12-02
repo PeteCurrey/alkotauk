@@ -43,10 +43,13 @@ export async function POST(req: NextRequest) {
     // Sign JWT and set httpOnly cookie
     const token = await signToken({ email, role: 'admin', iat: Date.now() });
     const response = NextResponse.json({ success: true });
+    const isHttps =
+      req.headers.get('x-forwarded-proto') === 'https' ||
+      req.nextUrl.protocol === 'https:';
 
     response.cookies.set(COOKIE_NAME, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       sameSite: 'lax',
       maxAge: COOKIE_MAX_AGE,
       path: '/',

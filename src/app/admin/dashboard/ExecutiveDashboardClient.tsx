@@ -13,6 +13,7 @@ import {
 interface ExecutiveDashboardProps {
   initialProducts: any[];
   initialParts: any[];
+  initialOrders: any[];
   recentEnquiries: any[];
   partCategories: any[];
   stats: {
@@ -30,67 +31,11 @@ interface ExecutiveDashboardProps {
   };
 }
 
-const REVENUE_DATA: Record<string, { label: string; partsRevenue: number; avgOrder: number; quotePipeline: number; orderCount: number; growth: number; chart: { name: string; parts: number; quotes: number }[] }> = {
-  'today': {
-    label: 'Today',
-    partsRevenue: 540,
-    avgOrder: 135,
-    quotePipeline: 8400,
-    orderCount: 4,
-    growth: 12.5,
-    chart: [
-      { name: '08:00', parts: 85, quotes: 0 },
-      { name: '10:00', parts: 140, quotes: 3200 },
-      { name: '12:00', parts: 210, quotes: 0 },
-      { name: '14:00', parts: 45, quotes: 5200 },
-      { name: '16:00', parts: 60, quotes: 0 },
-    ],
-  },
-  '7d': {
-    label: 'Last 7 Days',
-    partsRevenue: 4820,
-    avgOrder: 152,
-    quotePipeline: 38500,
-    orderCount: 32,
-    growth: 18.2,
-    chart: [
-      { name: 'Mon', parts: 620, quotes: 6400 },
-      { name: 'Tue', parts: 840, quotes: 8200 },
-      { name: 'Wed', parts: 980, quotes: 5100 },
-      { name: 'Thu', parts: 540, quotes: 9400 },
-      { name: 'Fri', parts: 1120, quotes: 7200 },
-      { name: 'Sat', parts: 410, quotes: 1200 },
-      { name: 'Sun', parts: 310, quotes: 1000 },
-    ],
-  },
-  '30d': {
-    label: 'Last 30 Days',
-    partsRevenue: 21450,
-    avgOrder: 168,
-    quotePipeline: 142000,
-    orderCount: 128,
-    growth: 24.6,
-    chart: [
-      { name: 'Week 1', parts: 4600, quotes: 32000 },
-      { name: 'Week 2', parts: 5800, quotes: 41000 },
-      { name: 'Week 3', parts: 4950, quotes: 29000 },
-      { name: 'Week 4', parts: 6100, quotes: 40000 },
-    ],
-  },
-  'ytd': {
-    label: 'Year to Date',
-    partsRevenue: 168400,
-    avgOrder: 174,
-    quotePipeline: 940000,
-    orderCount: 968,
-    growth: 31.4,
-    chart: [
-      { name: 'Q1', parts: 38200, quotes: 210000 },
-      { name: 'Q2', parts: 44800, quotes: 280000 },
-      { name: 'Q3', parts: 42100, quotes: 240000 },
-      { name: 'Q4 (Est)', parts: 43300, quotes: 210000 },
-    ],
-  },
+const TIMEFRAME_CONFIG: Record<'today' | '7d' | '30d' | 'ytd', { label: string; days: number | 'ytd' }> = {
+  today: { label: 'Today', days: 1 },
+  '7d': { label: 'Last 7 Days', days: 7 },
+  '30d': { label: 'Last 30 Days', days: 30 },
+  ytd: { label: 'Year to Date', days: 'ytd' },
 };
 
 const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string; dot: string }> = {
@@ -113,13 +58,46 @@ const CATEGORIES_SUMMARY = [
 export default function ExecutiveDashboardClient({
   initialProducts,
   initialParts,
+  initialOrders,
   recentEnquiries,
   partCategories,
   stats,
 }: ExecutiveDashboardProps) {
   const [timeframe, setTimeframe] = useState<'today' | '7d' | '30d' | 'ytd'>('30d');
   const [inquiryTab, setInquiryTab] = useState<'all' | 'quotes' | 'leads'>('all');
-  const revenue = REVENUE_DATA[timeframe];
+
+  const tfMeta = TIMEFRAME_CONFIG[timeframe];
+  const now = new Date();
+  const cutoff =
+    tfMeta.days === 'ytd'
+      ? new Date(now.getFullYear(), 0, 1)
+      : new Date(now.getTime() - tfMeta.days * 24 * 60 * 60 * 1000);
+
+  const periodOrders = (initialOrders || []).filter((o) => {
+    const dt = o.created_at ? new Date(o.created_at) : null;
+    return !dt || dt >= cutoff;
+  });
+  const periodEnquiries = (recentEnquiries || []).filter((e) => {
+    const dt = e.created_at ? new Date(e.created_at) : null;
+    return !dt || dt >= cutoff;
+  });
+
+  const partsRevenue = periodOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const orderCount = periodOrders.length;
+  const quoteEnquiriesCount = periodEnquiries.filter(
+    (e) => e.type === 'quote' || e.type === 'product-quote'
+  ).length;
+  const generalLeadsCount = periodEnquiries.length - quoteEnquiriesCount;
+
+  const partCatCounts = Object.entries(
+    (initialParts || []).reduce((acc: Record<string, number>, p: any) => {
+      const cat = p.category || 'General Spares';
+      acc[cat] = (acc[cat] || 0) + 1;
+      return acc;
+    }, {})
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
   // Filter enquiries
   const filteredEnquiries = recentEnquiries.filter(e => {
@@ -200,7 +178,7 @@ export default function ExecutiveDashboardClient({
         <div className="bg-white rounded-2xl p-5 border border-[#E2E4E8] shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-              Parts Revenue ({revenue.label})
+              Parts Revenue ({tfMeta.label})
             </span>
             <div className="h-8 w-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
               <DollarSign className="h-4 w-4" />
@@ -208,14 +186,10 @@ export default function ExecutiveDashboardClient({
           </div>
           <div>
             <p className="text-3xl font-black text-[#0F172A] tracking-tight">
-              £{revenue.partsRevenue.toLocaleString()}
+              £{partsRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
             <div className="flex items-center gap-1.5 mt-2 text-xs font-medium">
-              <span className="text-emerald-700 font-bold flex items-center">
-                <ArrowUpRight className="h-3.5 w-3.5" /> +{revenue.growth}%
-              </span>
-              <span className="text-[#94A3B8]">·</span>
-              <span className="text-[#64748B]">{revenue.orderCount} orders</span>
+              <span className="text-[#64748B]">{orderCount} {orderCount === 1 ? 'order' : 'orders'}</span>
             </div>
           </div>
         </div>
@@ -245,7 +219,7 @@ export default function ExecutiveDashboardClient({
               )}
             </div>
             <p className="text-xs text-[#64748B] font-medium mt-2 truncate">
-              Pipeline: <span className="font-bold text-[#0F172A]">£{revenue.quotePipeline.toLocaleString()}</span>
+              {quoteEnquiriesCount} in {tfMeta.label.toLowerCase()}
             </p>
           </div>
         </div>
@@ -298,12 +272,12 @@ export default function ExecutiveDashboardClient({
               </div>
               <div className="h-7 w-[1px] bg-[#E2E4E8]" />
               <div>
-                <p className="text-2xl font-black text-[#0F172A]">{stats.activeParts || initialParts.length || 420}</p>
+                <p className="text-2xl font-black text-[#0F172A]">{stats.activeParts}</p>
                 <p className="text-[10px] text-[#94A3B8] font-bold uppercase">Parts</p>
               </div>
               <div className="h-7 w-[1px] bg-[#E2E4E8]" />
               <div>
-                <p className="text-2xl font-black text-[#0F172A]">{stats.totalChemicals || 12}</p>
+                <p className="text-2xl font-black text-[#0F172A]">{stats.totalChemicals}</p>
                 <p className="text-[10px] text-[#94A3B8] font-bold uppercase">Chems</p>
               </div>
             </div>
@@ -343,45 +317,47 @@ export default function ExecutiveDashboardClient({
           </div>
         </div>
 
-        {/* Revenue Performance Graph & Channel Metrics */}
+        {/* Revenue Performance & Channel Metrics */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Chart Area (8 cols) */}
+          {/* Left Summary Area (8 cols) */}
           <div className="lg:col-span-8 space-y-4">
             <div className="flex items-center justify-between text-xs text-[#64748B]">
-              <span className="font-bold text-[#0F172A]">Revenue Trajectory ({revenue.label})</span>
+              <span className="font-bold text-[#0F172A]">Live Activity Summary ({tfMeta.label})</span>
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#111111]" /> Parts Store (£{revenue.partsRevenue.toLocaleString()})
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#111111]" /> Parts Orders ({orderCount})
                 </span>
                 <span className="flex items-center gap-1.5 font-semibold text-[#FF6900]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF6900]" /> Equipment Quotes (£{revenue.quotePipeline.toLocaleString()})
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF6900]" /> Enquiries ({periodEnquiries.length})
                 </span>
               </div>
             </div>
 
-            {/* Custom Clean SVG Bar Chart */}
-            <div className="h-44 w-full bg-[#F8F9FB] rounded-xl p-4 border border-[#F0F2F5] flex items-end justify-between gap-3">
-              {revenue.chart.map((pt, idx) => {
-                const maxParts = Math.max(...revenue.chart.map(c => c.parts), 1);
-                const partsHeightPct = Math.max(15, (pt.parts / maxParts) * 100);
-
-                return (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                    <div className="w-full flex items-end justify-center gap-1.5 h-32">
-                      {/* Parts bar */}
-                      <div
-                        className="w-full max-w-[28px] bg-[#111111] rounded-t-md transition-all group-hover:bg-[#FF6900]"
-                        style={{ height: `${partsHeightPct}%` }}
-                        title={`Parts: £${pt.parts.toLocaleString()}`}
-                      />
-                    </div>
-                    <span className="text-[10px] font-mono font-semibold text-[#64748B] truncate">
-                      {pt.name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+            {orderCount === 0 && periodEnquiries.length === 0 ? (
+              <div className="h-44 w-full bg-[#F8F9FB] rounded-xl p-4 border border-[#F0F2F5] flex flex-col items-center justify-center text-center">
+                <BarChart3 className="h-7 w-7 text-[#CBD5E1] mb-2" />
+                <p className="text-xs font-semibold text-[#475569]">No orders or enquiries recorded in {tfMeta.label.toLowerCase()}</p>
+                <p className="text-[11px] text-[#94A3B8] mt-0.5">Live revenue and enquiry metrics will appear here automatically as submissions arrive.</p>
+              </div>
+            ) : (
+              <div className="h-44 w-full bg-[#F8F9FB] rounded-xl p-5 border border-[#F0F2F5] grid grid-cols-3 gap-4 items-center">
+                <div className="bg-white rounded-xl p-4 border border-[#E2E4E8]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Parts Orders</p>
+                  <p className="text-2xl font-black text-[#0F172A] mt-1">{orderCount}</p>
+                  <p className="text-[11px] text-[#64748B] mt-1">£{partsRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} total</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 border border-[#E2E4E8]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#FF6900]">Machinery Quotes</p>
+                  <p className="text-2xl font-black text-[#0F172A] mt-1">{quoteEnquiriesCount}</p>
+                  <p className="text-[11px] text-[#64748B] mt-1">In {tfMeta.label.toLowerCase()}</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 border border-[#E2E4E8]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Contact Leads</p>
+                  <p className="text-2xl font-black text-[#0F172A] mt-1">{generalLeadsCount}</p>
+                  <p className="text-[11px] text-[#64748B] mt-1">In {tfMeta.label.toLowerCase()}</p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right Channel Breakdown (4 cols) */}
@@ -394,30 +370,36 @@ export default function ExecutiveDashboardClient({
                 <div>
                   <div className="flex justify-between font-bold text-[#0F172A] mb-1">
                     <span>Parts & Attachments Online</span>
-                    <span>£{revenue.partsRevenue.toLocaleString()}</span>
+                    <span>£{partsRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="h-2 bg-[#E2E4E8] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#111111] rounded-full" style={{ width: '48%' }} />
+                    <div className="h-full bg-[#111111] rounded-full" style={{ width: orderCount > 0 ? '100%' : '0%' }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between font-bold text-[#0F172A] mb-1">
                     <span>Machinery Quote Submissions</span>
-                    <span className="text-[#FF6900]">£{revenue.quotePipeline.toLocaleString()}</span>
+                    <span className="text-[#FF6900]">{quoteEnquiriesCount}</span>
                   </div>
                   <div className="h-2 bg-[#E2E4E8] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#FF6900] rounded-full" style={{ width: '75%' }} />
+                    <div
+                      className="h-full bg-[#FF6900] rounded-full"
+                      style={{ width: periodEnquiries.length > 0 ? `${Math.round((quoteEnquiriesCount / periodEnquiries.length) * 100)}%` : '0%' }}
+                    />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between font-bold text-[#0F172A] mb-1">
-                    <span>Bespoke Trailer Inquiries</span>
-                    <span>£24,500</span>
+                    <span>General & Contact Leads</span>
+                    <span>{generalLeadsCount}</span>
                   </div>
                   <div className="h-2 bg-[#E2E4E8] rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-600 rounded-full" style={{ width: '32%' }} />
+                    <div
+                      className="h-full bg-blue-600 rounded-full"
+                      style={{ width: periodEnquiries.length > 0 ? `${Math.round((generalLeadsCount / periodEnquiries.length) * 100)}%` : '0%' }}
+                    />
                   </div>
                 </div>
               </div>
@@ -475,8 +457,13 @@ export default function ExecutiveDashboardClient({
               {filteredEnquiries.slice(0, 6).map((item) => {
                 const isQuote = item.type === 'quote' || item.type === 'product-quote';
                 const st = STATUS_CONFIG[item.status] || STATUS_CONFIG.new;
-                const targetUrl = isQuote ? `/admin/quotes/${item.id}` : '/admin/leads';
-                const machineTitle = item.metadata?.product_name || item.subject || 'Commercial Machinery';
+                const targetUrl = `/admin/enquiries/${item.id}`;
+                const machineTitle = item.metadata?.product_name || item.subject || 'Commercial Enquiry';
+                const displayName =
+                  item.name ||
+                  [item.first_name, item.last_name].filter((p: string) => p && p !== '-').join(' ') ||
+                  item.email ||
+                  'Website Enquiry';
 
                 return (
                   <div key={item.id} className="py-3.5 flex items-center justify-between gap-4 hover:bg-[#F8F9FB] px-2 rounded-xl transition-colors">
@@ -490,7 +477,7 @@ export default function ExecutiveDashboardClient({
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-[#0F172A] truncate">
-                          {item.name} {item.company ? <span className="text-[#64748B] font-normal">({item.company})</span> : ''}
+                          {displayName} {item.company ? <span className="text-[#64748B] font-normal">({item.company})</span> : ''}
                         </p>
                         <p className="text-[11px] text-[#64748B] truncate mt-0.5">
                           {machineTitle}
@@ -518,8 +505,8 @@ export default function ExecutiveDashboardClient({
 
           <div className="pt-2 border-t border-[#F0F2F5] flex justify-between items-center text-xs">
             <span className="text-[#94A3B8] font-medium">Showing latest incoming submissions</span>
-            <Link href="/admin/quotes" className="font-bold text-[#FF6900] hover:underline">
-              View Complete Quote Pipeline ({stats.totalQuotes}) →
+            <Link href="/admin/enquiries" className="font-bold text-[#FF6900] hover:underline">
+              View All Commercial Enquiries ({stats.totalLeads}) →
             </Link>
           </div>
         </div>
@@ -536,25 +523,25 @@ export default function ExecutiveDashboardClient({
               </Link>
             </div>
 
-            {/* Top performing parts categories */}
+            {/* Live parts categories from Supabase */}
             <div className="space-y-2.5">
-              {[
-                { name: 'High-Pressure Hoses & Reels', skuCount: 68, active: true },
-                { name: 'Trigger Guns & Lances', skuCount: 42, active: true },
-                { name: 'Ceramic Rotating Nozzles', skuCount: 54, active: true },
-                { name: 'High Pressure Pumps & Seals', skuCount: 36, active: true },
-                { name: 'Schedule 80 Heating Coils', skuCount: 18, active: true },
-              ].map(cat => (
-                <div key={cat.name} className="flex items-center justify-between p-3 rounded-xl bg-[#F8F9FB] border border-[#F0F2F5] text-xs">
-                  <div className="min-w-0 pr-2">
-                    <p className="font-bold text-[#0F172A] truncate">{cat.name}</p>
-                    <p className="text-[10px] text-[#64748B]">{cat.skuCount} active spare parts</p>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">
-                    Live
-                  </span>
+              {partCatCounts.length === 0 ? (
+                <div className="p-4 rounded-xl bg-[#F8F9FB] border border-[#F0F2F5] text-xs text-[#64748B] text-center">
+                  No active parts loaded in catalogue.
                 </div>
-              ))}
+              ) : (
+                partCatCounts.map(([catName, count]) => (
+                  <div key={catName} className="flex items-center justify-between p-3 rounded-xl bg-[#F8F9FB] border border-[#F0F2F5] text-xs">
+                    <div className="min-w-0 pr-2">
+                      <p className="font-bold text-[#0F172A] truncate">{catName}</p>
+                      <p className="text-[10px] text-[#64748B]">{count} active spare {count === 1 ? 'part' : 'parts'}</p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">
+                      Live
+                    </span>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 

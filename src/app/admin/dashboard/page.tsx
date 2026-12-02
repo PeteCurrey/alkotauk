@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase/server';
+import { getProducts } from '@/lib/products';
 import ExecutiveDashboardClient from './ExecutiveDashboardClient';
 
 export const revalidate = 0;
@@ -26,43 +27,32 @@ export default async function AdminDashboardPage() {
   };
 
   try {
-    const [productsRes, partsRes, partCatsRes, enquiriesRes, chemicalsRes, ordersRes] = await Promise.all([
-      supabaseAdmin.from('products').select('*').order('sort_order', { ascending: true }),
-      supabaseAdmin.from('parts').select('id, name, slug, cost_price, trade_price, rrp_price, stock_quantity, active, created_at').order('name'),
+    const [loadedProducts, partsRes, partCatsRes, enquiriesRes, chemicalsRes, ordersRes] = await Promise.all([
+      getProducts(),
+      supabaseAdmin.from('parts').select('id, name, part_number, category, price, in_stock, active').order('name'),
       supabaseAdmin.from('part_categories').select('id, name, slug').order('name'),
-      supabaseAdmin.from('enquiries').select('*').order('created_at', { ascending: false }).limit(12),
-      supabaseAdmin.from('chemicals').select('id, active', { count: 'exact', head: true }),
+      supabaseAdmin.from('enquiries').select('*').order('created_at', { ascending: false }).limit(50),
+      supabaseAdmin.from('chemicals').select('id', { count: 'exact', head: true }),
       supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }),
     ]);
 
-    if (productsRes.data) products = productsRes.data;
+    products = loadedProducts || [];
     if (partsRes.data) parts = partsRes.data;
     if (partCatsRes.data) partCategories = partCatsRes.data;
     if (enquiriesRes.data) enquiries = enquiriesRes.data;
     if (chemicalsRes.count !== null && chemicalsRes.count !== undefined) chemicalsCount = chemicalsRes.count;
-    if (ordersRes.data && ordersRes.data.length > 0) {
-      orders = ordersRes.data;
-    } else {
-      // Fallback sample data if database table not yet populated
-      orders = [
-        { id: '1', order_number: 'ALK-ORD-1082', status: 'new', total: 284.90 },
-        { id: '2', order_number: 'ALK-ORD-1081', status: 'new', total: 190.70 },
-        { id: '3', order_number: 'ALK-ORD-1080', status: 'pending', total: 525.00 },
-        { id: '4', order_number: 'ALK-ORD-1079', status: 'shipped', total: 841.00 },
-      ];
-    }
+    orders = !ordersRes.error && ordersRes.data ? ordersRes.data : [];
 
     stats.totalProducts = products.length;
-    stats.activeProducts = products.filter(p => p.active).length;
+    stats.activeProducts = products.filter(p => p.active !== false).length;
     stats.totalParts = parts.length;
-    stats.activeParts = parts.filter(p => p.active).length;
+    stats.activeParts = parts.filter(p => p.active !== false).length;
     stats.totalQuotes = enquiries.filter(e => e.type === 'quote' || e.type === 'product-quote').length;
     stats.newQuotes = enquiries.filter(e => (e.type === 'quote' || e.type === 'product-quote') && e.status === 'new').length;
     stats.totalLeads = enquiries.length;
     stats.newLeads = enquiries.filter(e => e.status === 'new').length;
-    stats.totalChemicals = chemicalsCount || 12;
+    stats.totalChemicals = chemicalsCount;
     stats.totalOrders = orders.length;
-    // New orders that have NOT yet been moved to pending, hold, shipped, or completed
     stats.newOrders = orders.filter(o => o.status === 'new').length;
   } catch (err) {
     console.error('Executive Dashboard data fetch error:', err);
@@ -72,6 +62,7 @@ export default async function AdminDashboardPage() {
     <ExecutiveDashboardClient
       initialProducts={products}
       initialParts={parts}
+      initialOrders={orders}
       recentEnquiries={enquiries}
       partCategories={partCategories}
       stats={stats}

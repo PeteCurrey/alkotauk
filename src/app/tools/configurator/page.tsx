@@ -170,7 +170,7 @@ export default function ConfiguratorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-bg overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg overflow-x-hidden">
       <Navigation />
 
       {/* Header */}

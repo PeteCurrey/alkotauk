@@ -1557,7 +1557,7 @@ function TrailerConfiguratorInner() {
   };
 
   return (
-    <main className="bg-alkota-black min-h-screen pb-24 lg:pb-12">
+    <main id="main" className="bg-alkota-black min-h-screen pb-24 lg:pb-12">
       <Navigation />
 
       {/* Reconcile notice toast */}

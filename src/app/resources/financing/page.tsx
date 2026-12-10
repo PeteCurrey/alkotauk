@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/financing' },
   title: 'Financial Solutions & Leasing | Alkota UK',
   description: 'Spread the cost of your industrial pressure washer with Alkota UK leasing and financing solutions.',
 };
 
 export default function FinancingPage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-8 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

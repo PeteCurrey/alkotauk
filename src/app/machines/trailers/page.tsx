@@ -79,7 +79,7 @@ const BUILD_STEPS = [
 
 export default function TrailersPage() {
   return (
-    <main className="bg-alkota-black pt-32 pb-0 overflow-x-hidden">
+    <main id="main" className="bg-alkota-black pt-32 pb-0 overflow-x-hidden">
       <Navigation />
 
       <div className="relative mx-auto max-w-7xl px-6">

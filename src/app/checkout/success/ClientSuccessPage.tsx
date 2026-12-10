@@ -98,7 +98,7 @@ function CheckoutContent() {
 
 export default function ClientSuccessPage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24">
       <Navigation />
       <div className="mx-auto max-w-3xl px-6 text-center">
         <Suspense fallback={

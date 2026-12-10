@@ -53,6 +53,7 @@ export default function ChemicalCard({ product }: ChemicalCardProps) {
             src={product.hero_image}
             alt={product.retail_name}
             fill
+            sizes="(max-width: 768px) 50vw, 25vw"
             className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

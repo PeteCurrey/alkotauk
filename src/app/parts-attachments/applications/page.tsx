@@ -8,6 +8,7 @@ import { COMPREHENSIVE_APPLICATIONS } from '@/lib/parts/seed-comprehensive';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parts-attachments/applications' },
   title: 'Shop Parts & Attachments by Industry Application | Alkota UK',
   description: 'Application-led discovery for vehicle cleaning, concrete restoration, agricultural washdown, drain jetting, and food hygiene washdown.',
 };
@@ -22,7 +23,7 @@ export default async function ApplicationsDirectoryPage() {
   const apps = (dbApps && dbApps.length > 0) ? dbApps : COMPREHENSIVE_APPLICATIONS;
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

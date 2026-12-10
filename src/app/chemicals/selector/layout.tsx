@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/chemicals/selector' },
   title: 'Guided Industrial Chemical Selector | Alkota UK',
   description: 'Interactive chemical selector guide. Identify the optimal detergent, degreaser, brightener, or preventative additive for your fleet, workshop, or wash bay.',
   openGraph: {

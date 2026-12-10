@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/hire' },
   title: 'Pressure Washer Hire | Alkota UK',
   description: 'Hire the Platinum Standard. Short-term and long-term industrial pressure washer hire across the UK.',
 };
 
 export default function HirePage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6 text-center">
         <h1 className="mb-6 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

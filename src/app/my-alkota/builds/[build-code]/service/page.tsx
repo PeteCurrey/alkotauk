@@ -62,7 +62,7 @@ export default function RequestServicePage({
       </section>
 
       {/* ── MAIN CONTENT ── */}
-      <main className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-8">
+      <main id="main" className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-8">
         {/* Pre-Populated Asset Identity Box */}
         <div className="bg-[#141414] text-white border border-[#262626] p-6 space-y-3">
           <div className="flex items-center justify-between border-b border-[#262626] pb-3">

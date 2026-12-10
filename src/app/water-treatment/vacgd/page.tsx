@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ShieldCheck, Droplets, Wind } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/water-treatment/vacgd' },
   title: 'Alkota VACGD | Vacuum Recovery System | Alkota UK',
   description: 'The Alkota VACGD is a self-contained vacuum recovery system for mobile wash water capture. Vanguard powered, Sutorbilt blower, designed for surface cleaner integration and EA-compliant closed-loop washing.',
 };
 
 export default function VacgdPage() {
   return (
-    <main className="min-h-screen bg-alkota-bg overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg overflow-x-hidden">
       <Navigation />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}

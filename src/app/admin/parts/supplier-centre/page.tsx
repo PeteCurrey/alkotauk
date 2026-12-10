@@ -21,6 +21,10 @@ import { SUPPLIER_REGISTRY } from '@/lib/supplier-connectors/registry';
 import { COMPREHENSIVE_SUPPLIERS } from '@/lib/parts/seed-comprehensive';
 import SupplierCardActions from './SupplierCardActions';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminSupplierCentrePage() {

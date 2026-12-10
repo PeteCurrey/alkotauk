@@ -30,7 +30,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   });
 
   if (!post?.title) {
-     return <main className="min-h-screen bg-alkota-black pt-32 text-center text-white"><h1 className="text-4xl text-alkota-orange">Post Not Found</h1></main>;
+     return <main id="main" className="min-h-screen bg-alkota-black pt-32 text-center text-white"><h1 className="text-4xl text-alkota-orange">Post Not Found</h1></main>;
   }
 
   // Generate Article JSON-LD
@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {post.imageUrl && (
            <div className="relative w-full aspect-video bg-alkota-iron mb-12">
-             <Image src={post.imageUrl} alt={post.title} fill className="object-cover" />
+             <Image src={post.imageUrl} alt={post.title} fill sizes="(max-width: 1024px) 100vw, 768px" className="object-cover" />
            </div>
         )}
 

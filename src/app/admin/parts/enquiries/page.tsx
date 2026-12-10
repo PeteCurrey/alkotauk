@@ -2,6 +2,10 @@ import { supabaseAdmin } from '@/lib/supabase/server';
 import Link from 'next/link';
 import { Inbox, ArrowLeft, Clock, CheckCircle2, AlertTriangle, Phone, Mail, User, ShieldCheck } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminPartsEnquiriesPage() {

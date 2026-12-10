@@ -51,7 +51,7 @@ export default async function MachineComparePage({ searchParams }: PageProps) {
   }
 
   return (
-    <main>
+    <main id="main">
       <ComparisonClient
         allMachines={allMachines}
         initialSlugs={initialSlugs}

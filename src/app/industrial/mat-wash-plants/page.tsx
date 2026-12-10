@@ -59,7 +59,7 @@ const specs = [
 
 export default function MatWashPlants() {
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
       <Navigation />
 
       {/* Hero Section */}

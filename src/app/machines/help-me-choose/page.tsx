@@ -17,7 +17,7 @@ import HelpMeChooseClient from './HelpMeChooseClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Help Me Choose — Alkota UK Industrial Machine Selection Engine',
+  title: 'Help Me Choose | Alkota UK Industrial Machine Selection Engine',
   description: 'Deterministic, engineering-grounded machine selector matching industrial cleaning requirements to verified Alkota pressure washers, steam cleaners, and custom trailers.',
   robots: {
     index: true,
@@ -83,7 +83,7 @@ export default async function HelpMeChoosePage({ searchParams }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen flex flex-col justify-between">
+    <main id="main" className="min-h-screen flex flex-col justify-between">
       <Navigation />
       <HelpMeChooseClient
         allMachines={allMachines}

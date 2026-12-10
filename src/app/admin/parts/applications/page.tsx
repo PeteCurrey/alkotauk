@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { Layers, Plus, ArrowLeft, ExternalLink, Sparkles } from 'lucide-react';
 import { COMPREHENSIVE_APPLICATIONS } from '@/lib/parts/seed-comprehensive';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminApplicationsPage() {

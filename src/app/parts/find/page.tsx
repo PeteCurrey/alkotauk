@@ -59,7 +59,7 @@ export default async function PartsFindPage() {
   const models = (dbModels && dbModels.length > 0) ? dbModels : COMPREHENSIVE_MACHINE_MODELS;
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
       <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center font-ibm-plex-mono text-xs text-[#888]">Initialising Intelligent Parts Finder...</div>}>
         <PartsFinderHub
           categories={categories as any}

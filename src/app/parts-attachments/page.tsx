@@ -22,6 +22,7 @@ import { MASTER_TAXONOMY } from '@/lib/parts/taxonomy';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parts-attachments' },
   title: 'Alkota UK Parts & Equipment Store | OEM Spares & Tooling',
   description: 'Official UK parts department for Alkota pressure washers, Mosmatic rotary surface cleaners, Cox Reels, General Pump triplex spares, and genuine OEM components.',
   openGraph: {
@@ -81,7 +82,7 @@ export default async function PartsHomePage() {
   const partsList = featuredParts || [];
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1917] font-sans selection:bg-[#FF6900] selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1917] font-sans selection:bg-[#FF6900] selection:text-white">
       
       {/* ── 01: HERO SECTION WITH PROMINENT PARTS SEARCH ── */}
       <section className="relative bg-[#0F172A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#1E293B] overflow-hidden">

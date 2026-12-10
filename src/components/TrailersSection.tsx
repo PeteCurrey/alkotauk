@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Truck, ShieldCheck, Zap, ChevronRight, Hammer, Award, Settings } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function TrailersSection() {
   const trailerFeatures = [
@@ -80,10 +81,12 @@ export default function TrailersSection() {
                   {/* Full-Bleed Background Image */}
                   <div className="absolute inset-0 w-full h-full bg-alkota-bg">
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/20 z-10" />
-                    <img 
+                    <Image
                       src={feat.image}
                       alt={feat.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110 grayscale-[0.8] group-hover:grayscale-0"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110 grayscale-[0.8] group-hover:grayscale-0"
                     />
                   </div>
 

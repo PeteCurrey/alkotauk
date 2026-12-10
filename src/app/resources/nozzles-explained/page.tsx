@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/nozzles-explained' },
   title: 'Pressure Washer Nozzles Explained | Alkota UK',
   description: 'Understand color-coded pressure washer nozzles, spray angles, and which tip to use for your application.',
 };
 
 export default function NozzlesGuidePage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-8 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

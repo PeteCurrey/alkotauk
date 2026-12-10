@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { Truck, Plus, ArrowLeft, ExternalLink, RefreshCw, CheckCircle2, Shield } from 'lucide-react';
 import { COMPREHENSIVE_SUPPLIERS } from '@/lib/parts/seed-comprehensive';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminSuppliersPage() {

@@ -35,7 +35,7 @@ export default async function MachinesPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1A18] font-normal pb-0">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1A18] font-normal pb-0">
       <Navigation />
 
       {/* ── 01. INTRODUCTORY DISCOVERY HEADER ─────────────────────────────── */}

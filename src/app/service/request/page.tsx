@@ -4,6 +4,7 @@ import { PhoneCall, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
 import UnifiedServiceRequestForm from '@/components/service/UnifiedServiceRequestForm';
 
 export const metadata = {
+  alternates: { canonical: '/service/request' },
   title: 'Book Service, Repair or Commissioning | Alkota UK',
   description:
     'Unified engineering service request portal. Book planned maintenance, report machine breakdowns, schedule pump overhauls, or book on-site commissioning across the UK.',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function ServiceRequestPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

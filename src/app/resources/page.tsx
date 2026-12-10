@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Newspaper, FileText, Video, Banknote, HelpCircle, HardDrive, Tag, Clock } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/resources' },
   title: 'Resource Centre | Alkota UK',
   description: 'Access the Alkota UK Resource Centre. Read Good Clean News, view case studies, and download buying guides.',
 };
@@ -27,7 +28,7 @@ export default function ResourcesHubPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-7xl px-6">
         <div className="mb-20 text-center">

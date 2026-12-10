@@ -766,7 +766,7 @@ export default function TrailerConfiguratorPage() {
   const StepIcon = STEPS[step - 1]?.icon ?? Settings;
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-24 pb-20">
+    <main id="main" className="min-h-screen bg-alkota-black pt-24 pb-20">
 
       {/* Top progress bar */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-alkota-black/95 border-b border-alkota-iron pt-16">

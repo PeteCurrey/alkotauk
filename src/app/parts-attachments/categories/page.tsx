@@ -5,19 +5,26 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { MASTER_TAXONOMY } from '@/lib/parts/taxonomy';
 import { supabaseAdmin } from '@/lib/supabase/server';
 
-export const dynamic = 'force-dynamic';
+// Directory content with no per-request input: serve from the CDN and
+// refresh in the background every 5 minutes instead of rendering per visit.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parts-attachments/categories' },
   title: 'Parts & Components Master Taxonomy | Alkota UK',
   description: 'Browse the complete catalogue of industrial pressure washing pumps, heating coils, burners, hoses, guns, and precision attachments.',
 };
 
 export default async function MasterCategoriesPage() {
-  // Fetch real counts from DB only
-  const { data: parts } = await supabaseAdmin
-    .from('parts')
-    .select('category')
-    .eq('active', true);
+  // Fetch real counts from DB only. Prerendered page, so a database that is
+  // unreachable at build time must degrade to no counts, not fail the deploy.
+  let parts: { category?: string | null }[] | null = null;
+  try {
+    const res = await supabaseAdmin.from('parts').select('category').eq('active', true);
+    parts = res.data;
+  } catch {
+    // No counts rather than no page.
+  }
 
   const categoryCounts: Record<string, number> = {};
   (parts || []).forEach((p) => {
@@ -27,7 +34,7 @@ export default async function MasterCategoriesPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

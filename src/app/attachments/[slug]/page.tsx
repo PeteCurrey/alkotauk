@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import SafeImage from '@/components/ui/SafeImage';
 import { ArrowLeft, ArrowRight, CheckCircle, AlertTriangle, Info, Zap, Droplets, Thermometer, Ruler, Weight, Link2 } from 'lucide-react';
 import {
   getAttachmentBySlug,
@@ -124,7 +125,7 @@ export default async function AttachmentDetailPage({
       ).slice(0, 3);
 
   return (
-    <main className="bg-[#FDFDFC] text-[#0A0A0A]">
+    <main id="main" className="bg-[#FDFDFC] text-[#0A0A0A]">
 
       {/* ── BREADCRUMB + BACK ─────────────────────────────────────────────────── */}
       <div className="border-b border-[#E8E8E4] bg-[#F7F7F4]">
@@ -182,7 +183,14 @@ export default async function AttachmentDetailPage({
             {/* Image */}
             <div className="h-64 md:h-96 bg-[#F7F7F4] border border-[#E8E8E4] flex items-center justify-center mb-8 relative overflow-hidden">
               {att.image_url ? (
-                <img src={att.image_url} alt={att.name} className="h-full w-full object-contain p-8" />
+                <SafeImage
+                  src={att.image_url}
+                  alt={att.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-8"
+                />
               ) : (
                 <div className="text-center">
                   <div className="w-16 h-16 border border-[#D5D5D0] mx-auto mb-3 flex items-center justify-center">

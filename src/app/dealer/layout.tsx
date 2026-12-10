@@ -305,7 +305,7 @@ export default function DealerPortalLayout({ children }: { children: React.React
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 px-4 lg:px-6 py-6">
+        <main id="main" className="flex-1 px-4 lg:px-6 py-6">
           {children}
         </main>
 

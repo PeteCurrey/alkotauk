@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!app) return { title: 'Application Not Found | Alkota UK' };
 
   return {
-    title: `${app.title} — Mobile Cleaning Systems | Alkota UK`,
+    title: `${app.title} | Mobile Cleaning Systems | Alkota UK`,
     description: app.tagline,
     openGraph: {
-      title: `${app.title} — Mobile Cleaning Systems | Alkota UK`,
+      title: `${app.title} | Mobile Cleaning Systems | Alkota UK`,
       description: app.tagline,
       images: [app.heroImage]
     }
@@ -41,7 +41,7 @@ export default async function TrailerApplicationDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="bg-white text-alkota-black min-h-screen">
+    <main id="main" className="bg-white text-alkota-black min-h-screen">
       <Navigation />
 
       {/* Hero (Cinematic Dark) */}

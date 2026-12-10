@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import BespokeForm from '../BespokeForm';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function EditBespokePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { data } = await supabaseAdmin.from('bespoke_builds').select('*').eq('id', id).single();

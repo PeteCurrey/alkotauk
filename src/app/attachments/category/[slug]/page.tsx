@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SafeImage from '@/components/ui/SafeImage';
 import { ArrowLeft, ArrowRight, Zap } from 'lucide-react';
 import {
   ATTACHMENT_CATEGORIES,
@@ -39,7 +40,7 @@ export default async function AttachmentCategoryPage({
   );
 
   return (
-    <main className="bg-[#FDFDFC] text-[#0A0A0A]">
+    <main id="main" className="bg-[#FDFDFC] text-[#0A0A0A]">
       <Navigation />
 
       {/* ── BREADCRUMB ─────────────────────────────────────────────────────────── */}
@@ -108,7 +109,13 @@ export default async function AttachmentCategoryPage({
                 {/* Image */}
                 <div className="h-44 bg-[#F7F7F4] border-b border-[#E8E8E4] flex items-center justify-center relative overflow-hidden">
                   {att.image_url ? (
-                    <img src={att.image_url} alt={att.name} className="h-full w-full object-contain p-6" />
+                    <SafeImage
+                      src={att.image_url}
+                      alt={att.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-contain p-6"
+                    />
                   ) : (
                     <div className="text-center">
                       <div className="w-10 h-10 border border-[#D5D5D0] mx-auto mb-2 flex items-center justify-center">

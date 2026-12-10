@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${product.retail_name} | ${descriptor} (${product.originating_master_code}) | Alkota UK`,
     description: product.brand_identity?.product_promise || product.short_description,
     openGraph: {
-      title: `${product.retail_name} — ${descriptor}`,
+      title: `${product.retail_name} | ${descriptor}`,
       description: product.short_description,
       images: product.hero_image ? [{ url: product.hero_image }] : [],
     },
@@ -73,7 +73,7 @@ export default async function ChemicalProductDetailPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans selection:bg-alkota-orange/20">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans selection:bg-alkota-orange/20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

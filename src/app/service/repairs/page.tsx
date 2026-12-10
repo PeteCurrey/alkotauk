@@ -4,6 +4,7 @@ import { Wrench, AlertTriangle, ArrowRight, CheckCircle2, ShieldAlert, PhoneCall
 import TroubleshootingAccordion from '@/components/service/TroubleshootingAccordion';
 
 export const metadata = {
+  alternates: { canonical: '/service/repairs' },
   title: 'Breakdown & Reactive Repairs | Alkota UK',
   description:
     'Rapid industrial pressure washer breakdown diagnosis and on-site repair. Experienced field engineers, genuine replacement parts, and emergency machine down triage.',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function BreakdownRepairsPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

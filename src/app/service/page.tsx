@@ -21,6 +21,7 @@ import TroubleshootingAccordion from '@/components/service/TroubleshootingAccord
 import { PUMP_MANUFACTURERS, PUMP_REPAIR_PROCESS_STEPS, SERVICE_PLANS } from '@/lib/service/seed-data';
 
 export const metadata = {
+  alternates: { canonical: '/service' },
   title: 'Service & Lifecycle Support | Alkota UK',
   description:
     'Industrial equipment deserves industrial support. Planned preventive maintenance, reactive breakdown repairs, high-pressure pump rebuilds, commissioning, and machine registration across the UK.',
@@ -49,7 +50,7 @@ export default function ServicePage() {
   };
 
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

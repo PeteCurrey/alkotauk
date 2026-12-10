@@ -29,7 +29,7 @@ export default async function PublicAssetQrPage({ params }: Props) {
     return (
       <div className="bg-[#FAF9F5] text-alkota-black min-h-screen">
         <Navigation />
-        <main className="max-w-xl mx-auto px-6 py-40 text-center space-y-4">
+        <main id="main" className="max-w-xl mx-auto px-6 py-40 text-center space-y-4">
           <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
           <h1 className="text-2xl font-bold">Unrecognised Asset QR Token</h1>
           <p className="text-xs text-[#666]">

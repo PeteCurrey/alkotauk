@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // AVIF first, WebP as the fallback, so the optimiser never serves the
+    // 1.4 MB source PNGs to a browser that can take something smaller.
+    formats: ['image/avif', 'image/webp'],
+    // Optimised derivatives are immutable in practice; cache them for 30 days
+    // instead of the 60-second default.
+    minimumCacheTTL: 2_592_000,
     remotePatterns: [
       {
         protocol: 'https',

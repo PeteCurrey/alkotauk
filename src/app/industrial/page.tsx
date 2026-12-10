@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
+import Image from 'next/image';
 import { ChevronRight, ArrowRight, Shield, Globe, Settings, Factory, Zap, Droplet } from 'lucide-react';
 import Link from 'next/link';
 
@@ -18,7 +19,7 @@ const sectors = [
 
 export default function IndustrialHub() {
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
       <Navigation />
 
       {/* Hero Section */}
@@ -88,10 +89,12 @@ export default function IndustrialHub() {
             </div>
           </div>
           <div className="relative aspect-video bg-alkota-steel overflow-hidden border border-alkota-iron group">
-             <img 
-               src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png" 
-               alt="Industrial Installation" 
-               className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
+             <Image
+               src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png"
+               alt="Industrial Installation"
+               fill
+               sizes="(max-width: 1024px) 100vw, 50vw"
+               className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
              />
              <div className="absolute inset-0 bg-gradient-to-t from-alkota-black/60 to-transparent" />
              <div className="absolute bottom-6 left-6 flex items-center gap-4 text-white">

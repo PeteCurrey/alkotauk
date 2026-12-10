@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { Truck, Plus, ArrowLeft, Wrench, CheckCircle2, Search } from 'lucide-react';
 import { COMPREHENSIVE_MACHINE_MODELS, COMPREHENSIVE_MACHINE_FAMILIES } from '@/lib/parts/seed-comprehensive';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminCompatibilityPage() {

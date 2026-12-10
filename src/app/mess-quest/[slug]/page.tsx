@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: EpisodePageProps): Promise<Me
       canonical: `https://alkota.co.uk/mess-quest/${slug}`,
     },
     openGraph: {
-      title: `${episode.title} — Mess Quest Case Study`,
+      title: `${episode.title} | Mess Quest Case Study`,
       description: episode.shortDescription,
       url: `https://alkota.co.uk/mess-quest/${slug}`,
       siteName: 'Alkota UK',
@@ -156,7 +156,7 @@ export default async function EpisodeDetailPage({ params }: EpisodePageProps) {
       />
       <Navigation />
 
-      <main>
+      <main id="main">
         {/* ── 01. FULL-VIEWPORT HERO (DARK CINEMATIC) ─────────────────────────── */}
         <section
           className="relative min-h-[85vh] sm:min-h-screen w-full flex flex-col justify-between bg-[#0A0A08] text-white px-6 sm:px-12 pt-32 pb-16 overflow-hidden"

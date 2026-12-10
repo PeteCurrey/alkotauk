@@ -3,13 +3,14 @@ import Link from 'next/link';
 import { ArrowRight, Wrench } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/support/replacement-parts' },
   title: 'Replacement Parts Lookup | Alkota UK',
   description: 'Find OEM replacement parts, exploded diagrams, and maintenance kits for your Alkota pressure washer.',
 };
 
 export default function PartsLookupPage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6 text-center">
         <Wrench className="h-16 w-16 text-alkota-orange mx-auto mb-8" />

@@ -7,6 +7,8 @@ import { resolveProductAction } from '@/lib/commerce/action-resolver';
 import Link from 'next/link';
 import { CheckCircle2, ShieldCheck, Truck } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { generateSeo } from '@/lib/seo';
+import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +28,24 @@ async function getPart(slug: string) {
       "category": category->slug.current
     }
   }`, { slug });
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const part = await getPart(slug);
+
+  if (!part) {
+    return generateSeo({ title: 'Part Not Found', noIndex: true });
+  }
+
+  return generateSeo({
+    title: part.name,
+    description:
+      part.description ||
+      `${part.name}${part.sku ? ` (${part.sku})` : ''}: genuine Alkota part with UK stock, fitment detail and technical support.`,
+    image: part.image ? urlFor(part.image).width(1200).height(630).url() : undefined,
+    canonical: `/shop/${slug}`,
+  });
 }
 
 export default async function PartDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -79,7 +99,7 @@ export default async function PartDetailPage({ params }: { params: Promise<{ slu
   }
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-20">
+    <main id="main" className="min-h-screen bg-alkota-black pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -100,6 +120,7 @@ export default async function PartDetailPage({ params }: { params: Promise<{ slu
                 src={imageUrl}
                 alt={part.name}
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain p-12"
                 priority
               />

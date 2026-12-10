@@ -318,6 +318,7 @@ export default function Navigation() {
                           src={activeMachine.image}
                           alt={activeMachine.name}
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-contain p-4 drop-shadow-md transition-transform duration-500 hover:scale-105"
                         />
                       </div>
@@ -453,6 +454,7 @@ export default function Navigation() {
                           src="/assets/hot-water-gauge-hero.jpg"
                           alt="Alkota Field Engineering"
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-cover opacity-80"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -561,6 +563,7 @@ export default function Navigation() {
                           src="/assets/industries/fleet.png"
                           alt="Alkota Demonstration Fleet"
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-cover opacity-80"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -670,6 +673,7 @@ export default function Navigation() {
                           src="/assets/products/trailer-single.png"
                           alt="Alkota Custom Trailer Rigs"
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-contain p-4 drop-shadow-md"
                         />
                       </div>
@@ -777,6 +781,7 @@ export default function Navigation() {
                           src="/assets/industries/fleet.png"
                           alt="Alkota Chemical Application"
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-cover opacity-80"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -896,6 +901,7 @@ export default function Navigation() {
                           src="/assets/hot-water-gauge-hero.jpg"
                           alt="Alkota Technical Documentation"
                           fill
+                          sizes="(max-width: 1024px) 50vw, 220px"
                           className="object-cover opacity-80"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

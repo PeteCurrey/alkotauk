@@ -59,7 +59,7 @@ function PartsPageContent() {
   const filteredParts = VERIFIED_PARTS.filter((p) => p.category === selectedCatFilter).slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-[#FDFDFC] text-alkota-black selection:bg-alkota-orange selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FDFDFC] text-alkota-black selection:bg-alkota-orange selection:text-white">
       <Navigation />
 
       {/* ─── 01: FULL-SCREEN LIGHT-FIRST HERO ──────────────────────────────── */}

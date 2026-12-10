@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/tools/tco-calculator' },
   title: 'Total Cost of Ownership (TCO) Calculator | Alkota UK',
   description: 'Evaluate lifetime operating costs for industrial hot water pressure washers: fuel efficiency, heating coil longevity, pump servicing intervals, and electricity consumption.',
   openGraph: {

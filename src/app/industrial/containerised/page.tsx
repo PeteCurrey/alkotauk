@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
+import Image from 'next/image';
 import { 
   ArrowRight, 
   Shield, 
@@ -46,7 +47,7 @@ const configurations = [
 
 export default function ContainerisedSystems() {
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
       <Navigation />
 
       {/* Hero Section */}
@@ -151,10 +152,12 @@ export default function ContainerisedSystems() {
       <section className="py-24 px-6 bg-white border-b border-alkota-iron">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
            <div className="relative aspect-[4/3] bg-alkota-steel overflow-hidden border border-alkota-iron group">
-             <img 
-               src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png" 
-               alt="Containerised Hub" 
-               className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
+             <Image
+               src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png"
+               alt="Containerised Hub"
+               fill
+               sizes="(max-width: 1024px) 100vw, 50vw"
+               className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
              />
              <div className="absolute top-6 left-6 bg-alkota-orange px-4 py-2 font-ibm-plex-mono text-[10px] font-black text-white">
                UK_INFRASTRUCTURE_SPEC

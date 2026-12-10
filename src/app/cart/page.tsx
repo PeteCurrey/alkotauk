@@ -30,7 +30,7 @@ export default function CartPage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-6xl px-6">
         <h1 className="mb-12 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">
@@ -70,7 +70,7 @@ export default function CartPage() {
                   <div className="col-span-2 flex items-center gap-4">
                     <div className="relative h-20 w-20 shrink-0 border border-alkota-iron bg-alkota-steel/30">
                       {item.image ? (
-                        <Image src={item.image} alt={item.name} fill className="object-contain p-2" />
+                        <Image src={item.image} alt={item.name} fill sizes="96px" className="object-contain p-2" />
                       ) : (
                         <div className="flex h-full items-center justify-center">
                           <ShoppingBag className="h-8 w-8 text-alkota-iron" />

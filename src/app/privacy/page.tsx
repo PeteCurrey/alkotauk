@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Navigation />
-      <main className="bg-[#FAF9F5] text-alkota-black min-h-screen pt-32 pb-24 px-6 sm:px-12">
+      <main id="main" className="bg-[#FAF9F5] text-alkota-black min-h-screen pt-32 pb-24 px-6 sm:px-12">
         <div className="mx-auto max-w-3xl">
           <span className="text-xs uppercase tracking-[0.25em] text-alkota-orange block mb-3 font-light">
             Legal

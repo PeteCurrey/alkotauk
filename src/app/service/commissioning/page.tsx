@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Flame, CheckCircle2, ArrowRight, ShieldCheck, FileCheck, Users, Droplets, Zap } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/service/commissioning' },
   title: 'Site Commissioning & Operational Handover | Alkota UK',
   description:
     'Professional on-site commissioning for stationary skids, mobile wash trailers, water treatment systems, and industrial wash plants. Utility verification, burner setup, and operator training.',
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function CommissioningPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

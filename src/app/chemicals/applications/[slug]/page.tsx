@@ -42,7 +42,7 @@ export default async function ChemicalApplicationDetailPage({ params }: PageProp
   const otherApps = (await getChemicalApplications()).filter(a => a.slug !== slug);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
       <Navigation />
 
       {/* ── EDITORIAL APPLICATION HERO ── */}

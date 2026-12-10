@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wash-plant/asset-management' },
   title: 'Wash Plant Asset Management & Telemetry Lifecycle | Alkota UK',
   description: 'Proactive asset tracking, operating hour monitoring, coil condition profiling, and planned overhaul scheduling for Alkota industrial wash plant installations.',
   openGraph: {

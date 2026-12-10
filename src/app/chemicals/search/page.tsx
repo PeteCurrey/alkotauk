@@ -27,7 +27,7 @@ export default async function ChemicalSearchResultsPage({ searchParams }: PagePr
   const applications = await getChemicalApplications();
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans pb-28">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans pb-28">
       {/* ── SEARCH HEADER ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-12 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

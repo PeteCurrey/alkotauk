@@ -76,7 +76,7 @@ export default async function TechnicalSupportPage({ params }: Props) {
       </section>
 
       {/* ── MAIN CONTENT ── */}
-      <main className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-12">
+      <main id="main" className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-12">
         {/* Authorised Manuals */}
         <section className="bg-white border border-[#E8E8E4] p-8 space-y-6 shadow-sm">
           <div className="border-b border-[#E8E8E4] pb-4">

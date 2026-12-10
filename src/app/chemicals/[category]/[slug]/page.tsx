@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: ChemicalDetailPageProps): Pro
   if (!chemical) return {};
 
   return generateSeo({
-    title: `${chemical.name} | Technical Chemical Specification | Alkota UK`,
+    title: `${chemical.name} | Technical Chemical Specification`,
     description: chemical.tagline || chemical.description || 'Industrial cleaning chemical specification.',
     image: chemical.primary_image_url || undefined,
   });
@@ -100,7 +100,7 @@ export default async function ChemicalDetailPage({ params }: ChemicalDetailPageP
   ];
 
   return (
-    <main className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pb-0 overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pb-0 overflow-x-hidden">
       <Navigation />
 
       {/* ── 01: FULL SCREEN HERO SECTION WITH BACKGROUND IMAGE ── */}

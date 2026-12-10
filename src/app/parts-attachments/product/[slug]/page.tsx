@@ -216,7 +216,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
       {/* Schema Injection */}
       <script
         type="application/ld+json"
@@ -329,6 +329,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
                     src={part.image_url}
                     alt={part.name}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-contain p-2"
                   />
                 </div>

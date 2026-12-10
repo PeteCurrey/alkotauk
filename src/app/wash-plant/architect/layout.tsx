@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wash-plant/architect' },
   title: 'Wash Plant Architect & Technical Specification Tool | Alkota UK',
   description: 'Interactive industrial wash plant specification tool. Configure wash bay civil dimensions, pump manifolds, water recycling capacity, and chemical delivery systems.',
   openGraph: {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/tools/hire-vs-buy' },
   title: 'Hire vs Buy Commercial Equipment Calculator | Alkota UK',
   description: 'Calculate whether hiring, contract leasing, or purchasing industrial pressure washers is most cost-effective for your operational duty cycle and cash flow.',
   openGraph: {

@@ -16,7 +16,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black flex flex-col justify-center items-center px-6 py-20">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black flex flex-col justify-center items-center px-6 py-20">
       <div className="max-w-md w-full bg-white border border-alkota-iron p-8 text-center space-y-6 shadow-sm">
         <div className="inline-block p-3 bg-red-100 text-red-600 border border-red-200">
           <AlertCircle className="h-8 w-8" />

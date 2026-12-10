@@ -19,7 +19,7 @@ export default function EnquireLayout({ children }: { children: React.ReactNode 
   return (
     <div className="min-h-screen bg-[#FAF9F7] text-neutral-900 flex flex-col antialiased">
       <Navigation />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <Footer />
     </div>
   );

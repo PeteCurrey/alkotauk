@@ -21,7 +21,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   return {
-    title: `Alkota Trailer Specification — ${code} | Alkota UK`,
+    title: `Alkota Trailer Specification | ${code} | Alkota UK`,
     description: 'Shared Alkota bespoke trailer configuration. Inspect this mobile cleaning system and create an editable copy.',
     robots: { index: false, follow: false },
   };
@@ -59,7 +59,7 @@ export default async function SharedBuildPage({ params }: Props) {
   });
 
   return (
-    <main className="bg-alkota-black min-h-screen">
+    <main id="main" className="bg-alkota-black min-h-screen">
       <Navigation />
 
       <div className="max-w-5xl mx-auto px-6 pt-36 pb-20">

@@ -16,6 +16,10 @@ import {
   Flame,
 } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function AdminLobbyPage() {
   const [articles, categories] = await Promise.all([
     getLobbyArticles(),

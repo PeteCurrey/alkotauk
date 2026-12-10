@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import SafeImage from '@/components/ui/SafeImage';
 import Navigation from '@/components/Navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { 
@@ -18,7 +19,7 @@ export default function WaterTreatmentDetailClient({ system, slug }: Props) {
   const Icon = slug === 'vfs' ? Filter : slug === 'csf-10' ? Droplet : Wind;
 
   return (
-    <main className="bg-alkota-bg pt-32 pb-0 overflow-x-hidden min-h-screen">
+    <main id="main" className="bg-alkota-bg pt-32 pb-0 overflow-x-hidden min-h-screen">
       <Navigation />
 
       {/* Breadcrumbs Top Strip */}
@@ -75,10 +76,12 @@ export default function WaterTreatmentDetailClient({ system, slug }: Props) {
           <div className="lg:col-span-5">
             <div className="relative border border-[#222] bg-[#111] p-6 group">
               <div className="aspect-square bg-black/40 flex items-center justify-center p-8 relative overflow-hidden">
-                <img 
-                  src={system.image} 
+                <SafeImage
+                  src={system.image}
                   alt={system.name}
-                  className="max-h-full max-w-full object-contain filter drop-shadow-2xl group-hover:scale-105 transition-transform duration-500" 
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-contain filter drop-shadow-2xl group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </div>

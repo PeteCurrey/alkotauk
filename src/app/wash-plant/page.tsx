@@ -278,7 +278,7 @@ export default function WashPlantPage() {
   const [activePhaseIdx, setActivePhaseIdx] = useState<number>(0);
 
   return (
-    <main className="min-h-screen bg-white text-alkota-black">
+    <main id="main" className="min-h-screen bg-white text-alkota-black">
       <WashPlantSchema
         pageTitle="Industrial Wash Plant Design, Installation & Lifecycle Support | Alkota UK"
         pageDescription="Alkota UK engineers bespoke industrial cleaning infrastructure: turnkey wash plant design, mechanical fabrication, water treatment, automation and lifecycle PPM for high-throughput commercial and industrial operations."

@@ -5,7 +5,9 @@ import { ArrowRight, ShieldCheck, Globe } from 'lucide-react';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { COMPREHENSIVE_BRANDS } from '@/lib/parts/seed-comprehensive';
 
-export const dynamic = 'force-dynamic';
+// Directory content with no per-request input: serve from the CDN and
+// refresh in the background every 5 minutes instead of rendering per visit.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Authorized Brand Partners & Manufacturers | Alkota UK',
@@ -13,19 +15,23 @@ export const metadata: Metadata = {
 };
 
 export default async function BrandsDirectoryPage() {
-  const { data: dbBrands } = await supabaseAdmin
-    .from('brand_partners')
-    .select('*')
-    .eq('active', true)
-    .order('sort_order');
+  // This page is prerendered, so a database that is unreachable at build time
+  // must degrade rather than fail the deploy.
+  let dbBrands: any[] | null = null;
+  let parts: { brand?: string | null }[] | null = null;
+
+  try {
+    const [brandRes, partRes] = await Promise.all([
+      supabaseAdmin.from('brand_partners').select('*').eq('active', true).order('sort_order'),
+      supabaseAdmin.from('parts').select('brand').eq('active', true),
+    ]);
+    dbBrands = brandRes.data;
+    parts = partRes.data;
+  } catch {
+    // Falls through to the canonical brand list with no counts.
+  }
 
   const brands = (dbBrands && dbBrands.length > 0) ? dbBrands : COMPREHENSIVE_BRANDS;
-
-  // Real product counts from database
-  const { data: parts } = await supabaseAdmin
-    .from('parts')
-    .select('brand')
-    .eq('active', true);
 
   const brandCounts: Record<string, number> = {};
   (parts || []).forEach((p) => {
@@ -35,7 +41,7 @@ export default async function BrandsDirectoryPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

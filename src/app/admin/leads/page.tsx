@@ -1,6 +1,10 @@
 import { supabaseAdmin } from '@/lib/supabase/server';
 import LeadsClient, { LeadItem } from './LeadsClient';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminLeadsPage() {

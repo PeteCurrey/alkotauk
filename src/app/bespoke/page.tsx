@@ -97,7 +97,7 @@ export default function BespokeBuildsPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
       <Navigation />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}

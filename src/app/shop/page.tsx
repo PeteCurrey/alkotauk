@@ -48,7 +48,7 @@ export default async function ShopPage() {
   const categories = Array.from(new Set(parts.map((p: any) => p.category))).filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-20">
+    <main id="main" className="min-h-screen bg-alkota-black pt-20">
       <Navigation />
       
       {/* Hero Header */}

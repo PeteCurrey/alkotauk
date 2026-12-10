@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/total-cost-of-ownership' },
   title: 'Total Cost of Ownership | Alkota UK',
   description: 'Analyse the true total cost of ownership of an industrial pressure washer versus cheaper commercial units.',
 };
 
 export default function TCOPage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-8 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

@@ -18,7 +18,7 @@ export default function IndustriesPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white text-[#1A1A18] font-normal pb-0">
+    <main id="main" className="min-h-screen bg-white text-[#1A1A18] font-normal pb-0">
       <Navigation />
 
       {/* ─── 01. FULL-VIEWPORT HERO ────────────────────────────────────────── */}

@@ -90,6 +90,7 @@ export default function CategoryApplications({ categorySlug }: CategoryApplicati
               src={current.image}
               alt={current.title}
               fill
+              sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover"
             />
           </div>

@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/coil-guide' },
   title: 'Hydro-Insulated Coil Guide | Alkota UK',
   description: 'Learn why Alkota\'s patented hydro-insulated coils are the most efficient and durable heating elements in the pressure washer industry.',
 };
 
 export default function CoilGuidePage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-8 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

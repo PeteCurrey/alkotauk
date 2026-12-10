@@ -62,6 +62,7 @@ export default function CategoryHero({
           src={heroImage}
           alt={categoryName}
           fill
+          sizes="100vw"
           priority
           className="object-cover object-center scale-105"
           style={{ filter: 'brightness(0.52) contrast(1.15)' }}

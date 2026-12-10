@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/technology' },
   title: 'Alkota Technology | Hydro-Insulated Coil, 7-Year Warranty, Belt Drive Triplex',
   description: "The engineering behind Alkota's 7-year coil warranty. The hydro-insulated coil, Soft Damping System, belt-drive triplex pump and Wayne Combustion burner partnership explained.",
 };
 
 export default function TechnologyPage() {
   return (
-    <main className="min-h-screen bg-alkota-bg overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg overflow-x-hidden">
       <Navigation />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}

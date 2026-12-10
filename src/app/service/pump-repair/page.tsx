@@ -4,6 +4,7 @@ import { Gauge, CheckCircle2, ArrowRight, ShieldCheck, Wrench, Shield, RefreshCw
 import { PUMP_MANUFACTURERS, PUMP_REPAIR_PROCESS_STEPS } from '@/lib/service/seed-data';
 
 export const metadata = {
+  alternates: { canonical: '/service/pump-repair' },
   title: 'High-Pressure Pump Repair & Overhaul | Alkota UK',
   description:
     'Dedicated precision workshop for industrial triplex plunger pump rebuilds. General Pump, CAT Pumps, Comet, and Interpump overhauls with calibrated 30-minute hydro testing.',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function PumpRepairPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

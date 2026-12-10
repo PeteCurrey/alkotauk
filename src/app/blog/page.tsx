@@ -2,11 +2,13 @@ import { supabaseAdmin } from '@/lib/supabase/server';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SafeImage from '@/components/ui/SafeImage';
 import { generateSeo } from '@/lib/seo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = generateSeo({
-  title: 'News & Insights | Alkota UK',
+  canonical: '/blog',
+  title: 'News & Insights',
   description: 'Technical insights, application guides, maintenance advice and industry news from Alkota UK.',
 });
 
@@ -25,7 +27,7 @@ export default async function BlogPage() {
   const posts = data || [];
 
   return (
-    <main className="min-h-screen bg-white pt-32 pb-24">
+    <main id="main" className="min-h-screen bg-white pt-32 pb-24">
       <Navigation />
 
       <div className="mx-auto max-w-7xl px-6">
@@ -50,8 +52,14 @@ export default async function BlogPage() {
             {posts.map((post: any) => (
               <Link key={post.id} href={`/blog/${post.slug}`} className="group block border border-alkota-iron hover:border-alkota-orange transition-colors">
                 {post.featured_image_url ? (
-                  <div className="aspect-[16/9] overflow-hidden bg-alkota-steel">
-                    <img src={post.featured_image_url} alt={post.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
+                  <div className="relative aspect-[16/9] overflow-hidden bg-alkota-steel">
+                    <SafeImage
+                      src={post.featured_image_url}
+                      alt={post.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                    />
                   </div>
                 ) : (
                   <div className="aspect-[16/9] bg-alkota-black flex items-center justify-center">

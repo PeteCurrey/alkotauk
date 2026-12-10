@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wash-plant/refurbishment-upgrades' },
   title: 'Wash Plant Refurbishment, Modernisation & Upgrades | Alkota UK',
   description: 'Extend the operating life of existing wash installations. Retrofit high-efficiency heating coils, upgraded pump manifolds, automated controls, and closed-loop water treatment.',
   openGraph: {

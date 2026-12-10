@@ -51,7 +51,7 @@ export default function PartsWashersHub() {
   ];
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-0">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-0">
       <Navigation />
       
       <div className="relative mx-auto max-w-7xl px-6">

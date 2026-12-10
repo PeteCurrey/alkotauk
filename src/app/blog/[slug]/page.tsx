@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { generateSeo } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { data: post } = await supabaseAdmin.from('blog_posts').select('title,meta_description,featured_image_url').eq('slug', slug).eq('published', true).single();
   if (!post) return {};
   return generateSeo({
-    title: `${post.title} | Alkota UK`,
+    title: post.title,
     description: post.meta_description || '',
     image: post.featured_image_url,
   });
@@ -48,7 +49,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const contentHtml = post.content ? await renderMarkdown(post.content) : '';
 
   return (
-    <main className="min-h-screen bg-white pt-32 pb-24">
+    <main id="main" className="min-h-screen bg-white pt-32 pb-24">
       <Navigation />
 
       <article className="mx-auto max-w-3xl px-6">
@@ -73,8 +74,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Featured Image */}
         {post.featured_image_url && (
-          <div className="aspect-[16/9] overflow-hidden mb-10 border border-alkota-iron">
-            <img src={post.featured_image_url} alt={post.title} className="w-full h-full object-cover" />
+          <div className="relative aspect-[16/9] overflow-hidden mb-10 border border-alkota-iron">
+            <SafeImage
+              src={post.featured_image_url}
+              alt={post.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 768px"
+              className="object-cover"
+            />
           </div>
         )}
 

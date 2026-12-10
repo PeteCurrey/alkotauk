@@ -30,7 +30,7 @@ export default function HeritagePage() {
     },
     {
       year: '2013',
-      title: 'Subglacial Lake Whillans — 800m Beneath Antarctica',
+      title: 'Subglacial Lake Whillans, 800m Beneath Antarctica',
       desc: 'Custom-engineered Alkota hot-water systems are selected by the US Antarctic science programme to power the clean-water thermal drill piercing 800 metres of solid Antarctic ice with 100% mission uptime.',
     },
     {
@@ -41,7 +41,7 @@ export default function HeritagePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
       <ReadingProgress />
       <Navigation />
 

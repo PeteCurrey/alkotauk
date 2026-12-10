@@ -60,6 +60,7 @@ export default function FeaturedMachines({
                     src={product.primary_image_url || '/assets/products/hot-water-skid.png'}
                     alt={product.name}
                     fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-contain group-hover:scale-105 transition-transform duration-300 p-2"
                   />
                 </div>

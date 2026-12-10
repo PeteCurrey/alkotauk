@@ -65,7 +65,7 @@ export default function ChemicalMatchDedicatedPage() {
   const alternativeMatches = matches.slice(1);
 
   return (
-    <main className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pt-28 pb-0">
+    <main id="main" className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pt-28 pb-0">
       <Navigation />
 
       {/* Header Bar */}

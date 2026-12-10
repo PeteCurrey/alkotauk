@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import IndustryForm from '../IndustryForm';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function EditIndustryPage({ params, searchParams }: {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ slug?: string; name?: string }>;

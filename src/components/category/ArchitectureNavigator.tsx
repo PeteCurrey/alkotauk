@@ -100,6 +100,7 @@ export default function ArchitectureNavigator({
                   src={repProduct?.primary_image_url || activeArch.representativeImage || '/assets/products/hot-water-skid.png'}
                   alt={activeArch.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-contain p-4"
                 />
               </div>

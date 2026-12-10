@@ -3,6 +3,7 @@ import { safeFetch } from '@/sanity/client';
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/resources/blog' },
   title: 'Good Clean News | Alkota UK Blog',
   description: 'Read the latest industry news, maintenance tips, and product announcements from Alkota UK.',
 };
@@ -20,7 +21,7 @@ export default async function BlogPage() {
   const hasPosts = posts.length > 0;
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-7xl px-6">
         <h1 className="mb-4 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

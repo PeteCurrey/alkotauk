@@ -2,6 +2,10 @@ import { supabaseAdmin } from '@/lib/supabase/server';
 import Link from 'next/link';
 import { Edit, Globe } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 const SEED_INDUSTRIES = [
   { slug: 'agriculture', name: 'Agriculture & Farming' },
   { slug: 'oil-gas', name: 'Oil & Gas' },

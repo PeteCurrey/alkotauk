@@ -53,7 +53,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
 
   if (!industry) {
     return (
-      <main className="min-h-screen bg-white pt-32 text-center text-[#1A1A18]">
+      <main id="main" className="min-h-screen bg-white pt-32 text-center text-[#1A1A18]">
         <h1 className="text-4xl uppercase font-light">Industry not found</h1>
         <Link href="/industries" className="mt-8 inline-block text-[#FF6900] underline uppercase tracking-widest text-xs">Back to Industries</Link>
       </main>

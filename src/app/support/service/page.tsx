@@ -5,13 +5,14 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { ShieldAlert, MapPin, Search, Phone, ArrowRight, Wrench, Clock, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/support/service' },
   title: 'Service, Repairs & PPM Maintenance | Alkota UK',
   description: 'Book a service or request emergency breakdown support for your Alkota pressure washer via our nationwide authorised dealer network.',
 };
 
 export default function ServicePage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
       <Navigation />
       <div className="container mx-auto max-w-5xl px-6 flex-1 pb-24">
         <Breadcrumbs

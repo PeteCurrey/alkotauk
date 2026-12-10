@@ -182,7 +182,7 @@ export default function MessQuestPage() {
       />
       <Navigation />
 
-      <main>
+      <main id="main">
         {/* ── 01 · HERO ─────────────────────────────────────────────────────────── */}
         <section
           className="relative min-h-screen w-full flex flex-col justify-center overflow-hidden bg-[#0A0A08] text-white"

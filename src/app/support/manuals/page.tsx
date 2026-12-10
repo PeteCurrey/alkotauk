@@ -54,7 +54,7 @@ export default function ManualsPage() {
   }, [query]);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black">
       <Navigation />
 
       {/* Hero */}

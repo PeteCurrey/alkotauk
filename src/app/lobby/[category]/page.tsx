@@ -100,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${name} | The Lobby`,
     description: desc,
     openGraph: {
-      title: `${name} | The Lobby — Alkota UK`,
+      title: `${name} | The Lobby | Alkota UK`,
       description: desc,
       type: 'website',
     },

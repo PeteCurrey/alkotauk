@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { Globe, Lock, Megaphone, Database, ArrowRight, ShieldCheck, Cpu, HardDrive } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default function AdminSettingsPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">

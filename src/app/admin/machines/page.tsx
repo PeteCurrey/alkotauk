@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, Database } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default function AdminMachinesPage() {
   return (
     <div className="text-white">

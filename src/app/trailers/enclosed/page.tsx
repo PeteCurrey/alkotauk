@@ -57,7 +57,7 @@ const ENCLOSED_SUBSYSTEMS = [
 
 export default function EnclosedTrailerPage() {
   return (
-    <main className="bg-white text-alkota-black min-h-screen">
+    <main id="main" className="bg-white text-alkota-black min-h-screen">
       <Navigation />
 
       {/* ─── HERO SECTION (CINEMATIC DARK) ─────────────────────────────────── */}

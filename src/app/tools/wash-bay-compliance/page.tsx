@@ -103,7 +103,7 @@ export default function WashBayCompliancePage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-24 pb-20">
+    <main id="main" className="min-h-screen bg-alkota-black pt-24 pb-20">
       <div className="max-w-4xl mx-auto px-6">
         <AnimatePresence mode="wait">
           

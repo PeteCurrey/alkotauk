@@ -11,6 +11,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parts-attachments/machines' },
   title: 'Shop Parts by Machine Model & Series | Alkota UK',
   description: 'Find guaranteed compatible pumps, coils, burners, hoses, and service kits for your exact Alkota pressure washer model.',
 };
@@ -32,7 +33,7 @@ export default async function MachineDiscoveryPage() {
   const models = (dbModels && dbModels.length > 0) ? dbModels : COMPREHENSIVE_MACHINE_MODELS;
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

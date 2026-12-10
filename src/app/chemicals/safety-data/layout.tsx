@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/chemicals/safety-data' },
   title: 'Safety Data Sheets (SDS) & COSHH Compliance Portal | Alkota UK',
   description: 'Download official 16-point UK GB-CLP and REACH Safety Data Sheets (SDS) for all Alkota master chemical formulations including TR-407, DE-703, TS-602, and SD-927.',
   openGraph: {

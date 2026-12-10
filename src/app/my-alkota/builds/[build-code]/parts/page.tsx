@@ -61,7 +61,7 @@ export default function RequestPartsPage({
       </section>
 
       {/* ── MAIN CONTENT ── */}
-      <main className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-8">
+      <main id="main" className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-24 py-12 space-y-8">
         {/* Component Serial Reference Box */}
         <div className="bg-[#141414] text-white border border-[#262626] p-6 space-y-4">
           <h3 className="font-ibm-plex-mono text-xs uppercase tracking-wider text-alkota-orange font-bold">

@@ -525,7 +525,7 @@ function ContactFormInner() {
 
 export default function ContactPage() {
   return (
-    <main className="bg-alkota-bg pt-32 pb-24 overflow-x-hidden min-h-screen">
+    <main id="main" className="bg-alkota-bg pt-32 pb-24 overflow-x-hidden min-h-screen">
       <Navigation />
 
       <div className="relative mx-auto max-w-7xl px-6">

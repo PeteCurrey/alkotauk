@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import SafeImage from '@/components/ui/SafeImage';
 import { 
   Wrench, 
   Layers, 
@@ -424,11 +425,13 @@ export default function MachineEcosystemSection({
                   </div>
 
                   {item.target.image_url && (
-                    <div className="aspect-[16/10] bg-alkota-bg border border-alkota-iron/50 mb-4 p-4 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src={item.target.image_url} 
-                        alt={item.target.title} 
-                        className="max-h-full max-w-full object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-500" 
+                    <div className="relative aspect-[16/10] bg-alkota-bg border border-alkota-iron/50 mb-4 p-4 flex items-center justify-center overflow-hidden">
+                      <SafeImage
+                        src={item.target.image_url}
+                        alt={item.target.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                   )}

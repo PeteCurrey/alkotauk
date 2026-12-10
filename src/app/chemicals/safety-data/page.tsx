@@ -34,7 +34,7 @@ export default function SafetyDataLibraryPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pt-28 pb-0">
+    <main id="main" className="min-h-screen bg-[#0D0D0D] text-white selection:bg-alkota-orange selection:text-white pt-28 pb-0">
       <Navigation />
 
       <section className="relative border-b border-[#222] bg-[#0A0A0A]">

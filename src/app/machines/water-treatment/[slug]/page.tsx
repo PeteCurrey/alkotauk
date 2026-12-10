@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!system) return { title: 'Water Treatment System | Alkota UK' };
 
   return {
-    title: `${system.name} — ${system.tagline} | Alkota UK`,
+    title: `${system.name} | ${system.tagline} | Alkota UK`,
     description: system.description,
     openGraph: {
       title: `${system.name} | Alkota UK Water Treatment`,

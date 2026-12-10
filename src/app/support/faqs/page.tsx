@@ -2,6 +2,7 @@ import Navigation from '@/components/Navigation';
 import { safeFetch } from '@/sanity/client';
 
 export const metadata = {
+  alternates: { canonical: '/support/faqs' },
   title: 'Frequently Asked Questions | Alkota UK',
   description: 'Technical, sales, and service FAQs for Alkota Industrial Pressure Washers.',
 };
@@ -62,7 +63,7 @@ export default async function FaqPage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">

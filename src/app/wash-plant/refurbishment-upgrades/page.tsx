@@ -103,7 +103,7 @@ export default function WashPlantRefurbishmentPage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-0 px-6 sm:px-12">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-0 px-6 sm:px-12">
       <WashPlantSchema
         pageTitle="Wash Plant Refurbishment & Upgrades | Alkota UK"
         pageDescription="Life-extension engineering, brownfield retrofits, pump overhauls, PLC modernization, and water recycling additions for existing industrial wash plants across the UK."

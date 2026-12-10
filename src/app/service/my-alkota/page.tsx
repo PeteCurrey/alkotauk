@@ -28,7 +28,7 @@ export default function MyAlkotaDashboardPage() {
   const { registration, reports } = SAMPLE_REGISTERED_MACHINE;
 
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black min-h-screen">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black min-h-screen">
       {/* ── HEADER ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

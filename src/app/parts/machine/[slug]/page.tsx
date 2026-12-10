@@ -66,7 +66,7 @@ function MachinePartsContent() {
   );
 
   return (
-    <main className="min-h-screen bg-[#FDFDFC] text-alkota-black selection:bg-alkota-orange selection:text-white pt-28 pb-0">
+    <main id="main" className="min-h-screen bg-[#FDFDFC] text-alkota-black selection:bg-alkota-orange selection:text-white pt-28 pb-0">
       <Navigation />
 
       {/* Masthead */}

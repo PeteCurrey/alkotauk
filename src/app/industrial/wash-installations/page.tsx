@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
+import Image from 'next/image';
 import { 
   ArrowRight, 
   Settings, 
@@ -46,7 +47,7 @@ const bayTypes = [
 
 export default function WashInstallations() {
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
       <Navigation />
 
       {/* Hero Section */}
@@ -149,10 +150,12 @@ export default function WashInstallations() {
             </div>
 
             <div className="relative aspect-video bg-white/5 border border-white/10 group overflow-hidden">
-               <img 
-                 src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png" 
-                 alt="Central Plant Room" 
-                 className="h-full w-full object-cover grayscale opacity-60 transition-all duration-700 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110"
+               <Image
+                 src="https://alkota.co.uk/assets/custom-build-C4FaO6d5.png"
+                 alt="Central Plant Room"
+                 fill
+                 sizes="(max-width: 1024px) 100vw, 50vw"
+                 className="object-cover grayscale opacity-60 transition-all duration-700 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110"
                />
                <div className="absolute inset-0 bg-alkota-orange/10 mix-blend-overlay" />
             </div>

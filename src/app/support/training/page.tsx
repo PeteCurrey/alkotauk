@@ -33,7 +33,7 @@ const COURSES = [
   },
   {
     code: 'SS-301',
-    title: 'Alkota Service School — Technical Diagnostics & Repair',
+    title: 'Alkota Service School | Technical Diagnostics & Repair',
     format: 'Workshop Intensive (2 Days)',
     audience: 'Maintenance & Dealer Engineers',
     summary:
@@ -45,7 +45,7 @@ const COURSES = [
 
 export default function TrainingPage() {
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black">
       <Navigation />
 
       {/* Hero */}

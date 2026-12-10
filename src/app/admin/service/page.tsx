@@ -16,6 +16,10 @@ import {
 } from 'lucide-react';
 import { SAMPLE_REGISTERED_MACHINE, SERVICE_PLANS } from '@/lib/service/seed-data';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const metadata = {
   title: 'Service & Maintenance Administration | Alkota Admin',
 };

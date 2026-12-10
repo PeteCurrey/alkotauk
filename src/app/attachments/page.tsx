@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
+import SafeImage from '@/components/ui/SafeImage';
 import Footer from '@/components/Footer';
 import { ArrowRight, Zap, Thermometer, Droplets, AlertTriangle, CheckCircle, Info, PhoneCall } from 'lucide-react';
 import {
@@ -10,6 +11,7 @@ import {
 import type { AttachmentApplicationDef, AttachmentCategoryDef } from '@/lib/types/attachments';
 
 export const metadata = {
+  alternates: { canonical: '/attachments' },
   title: 'Attachments & Accessories | Alkota UK',
   description:
     'Extend the capability of your Alkota pressure washer system. Surface cleaners, foam lances, hose reels, telescopic lances, drain jetters, and specialist industrial cleaning attachments — matched to your machine and application.'
@@ -118,7 +120,13 @@ function FeaturedAttachmentCard({ att }: { att: (typeof VERIFIED_ATTACHMENTS)[0]
       {/* Image area */}
       <div className="h-48 bg-[#F7F7F4] border-b border-[#E8E8E4] flex items-center justify-center relative overflow-hidden">
         {att.image_url ? (
-          <img src={att.image_url} alt={att.name} className="h-full w-full object-cover" />
+          <SafeImage
+            src={att.image_url}
+            alt={att.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
         ) : (
           <div className="text-center">
             <div className="w-12 h-12 border border-[#D5D5D0] rounded-sm mx-auto mb-2 flex items-center justify-center">
@@ -243,7 +251,7 @@ function CompatibilityMatrix() {
 
 export default function AttachmentsPage() {
   return (
-    <main className="bg-[#FDFDFC] text-[#0A0A0A]">
+    <main id="main" className="bg-[#FDFDFC] text-[#0A0A0A]">
       <Navigation />
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}

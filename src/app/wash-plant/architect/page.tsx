@@ -657,7 +657,7 @@ export default function WashPlantArchitectPage() {
         }
       `}</style>
 
-      <main className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-24 px-6 sm:px-12">
+      <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-24 px-6 sm:px-12">
         <WashPlantSchema
           pageTitle="Wash Plant Architect | Pre-Engineering Project Scoping | Alkota UK"
           pageDescription="Define the process before we design the plant. Alkota UK's Wash Plant Architect is a structured pre-engineering scoping tool — capturing asset, contamination, throughput, water, site, and commercial parameters to compile a Preliminary Project Brief."

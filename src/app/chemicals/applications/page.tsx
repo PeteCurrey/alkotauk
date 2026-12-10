@@ -6,9 +6,12 @@ import Footer from '@/components/Footer';
 import { ArrowRight, Sparkles, Droplets } from 'lucide-react';
 import { getChemicalApplications } from '@/lib/chemicals/service';
 
-export const dynamic = 'force-dynamic';
+// Directory content with no per-request input: serve from the CDN and
+// refresh in the background every 5 minutes instead of rendering per visit.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/chemicals/applications' },
   title: 'Chemical Discovery by Industry Application | Alkota UK',
   description: 'Application-led chemical discovery for trucks and HGVs, agricultural plant, aluminium restoration, and workshop wash bays.',
 };
@@ -17,7 +20,7 @@ export default async function ChemicalApplicationsDirectoryPage() {
   const applications = await getChemicalApplications();
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
       <Navigation />
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-16 px-6 sm:px-12 lg:px-24 border-b border-[#222]">

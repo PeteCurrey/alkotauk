@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: MachineDetailPageProps): Prom
       canonical: `https://alkota.co.uk/machines/${category}/${slug}`,
     },
     openGraph: {
-      title: `Alkota ${modelCode} — Industrial Specification`,
+      title: `Alkota ${modelCode} | Industrial Specification`,
       description:
         machine.tagline ||
         machine.description ||
@@ -146,7 +146,7 @@ export default async function MachineDetailPage({ params }: MachineDetailPagePro
 
   return (
     <UnitPreferenceProvider>
-    <main className="min-h-screen bg-alkota-bg pt-32 pb-0 overflow-x-hidden relative">
+    <main id="main" className="min-h-screen bg-alkota-bg pt-32 pb-0 overflow-x-hidden relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -247,6 +247,7 @@ export default async function LobbyArticlePage({ params }: Props) {
                       src={article.author.avatar_url}
                       alt={article.author.name}
                       fill
+                      sizes="(max-width: 1024px) 100vw, 768px"
                       className="object-cover"
                     />
                   </div>

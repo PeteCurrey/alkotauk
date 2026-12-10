@@ -4,6 +4,7 @@ import { Building2, CheckCircle2, ArrowRight, ShieldCheck, Clock, Users, FileTex
 import { SERVICE_PLANS } from '@/lib/service/seed-data';
 
 export const metadata = {
+  alternates: { canonical: '/service/contracts' },
   title: 'Service Contracts & Fleet Maintenance | Alkota UK',
   description:
     'Tailored industrial service contracts for multi-machine estates, logistics wash bays, and manufacturing plants. Guaranteed response, planned PPM, and parts discounts.',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function ServiceContractsPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

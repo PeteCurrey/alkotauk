@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/tools/machine-match' },
   title: 'Machine Match Industrial Equipment Finder | Alkota UK',
   description: 'Interactive pressure washer selection wizard. Match your flow rate, pressure, heating source (diesel, gas, electric), and application to the exact Alkota model.',
   openGraph: {

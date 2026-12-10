@@ -2,6 +2,10 @@ import { supabaseAdmin } from '@/lib/supabase/server';
 import type { Product } from '@/lib/admin/types';
 import ProductListClient from './ProductListClient';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function ProductsPage() {

@@ -133,7 +133,7 @@ export default async function BrandPartnerPage({ params }: PageProps) {
   const categoryKeys = Object.keys(partsByCategory);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black pb-24 font-sans">
 
       {/* ── EDITORIAL BRAND HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#1A1A1A] relative overflow-hidden">

@@ -2,6 +2,7 @@ import Navigation from '@/components/Navigation';
 import { safeFetch } from '@/sanity/client';
 
 export const metadata = {
+  alternates: { canonical: '/support/glossary' },
   title: 'Pressure Washer Glossary | Alkota UK',
   description: 'Understand industrial pressure washing terminology, from GPM and PSI to Schedule 80 and Hydro-Insulated Coils.',
 };
@@ -16,7 +17,7 @@ export default async function GlossaryPage() {
   const isMock = terms.length === 0;
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-4 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

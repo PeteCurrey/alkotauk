@@ -27,6 +27,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/chemicals' },
   title: 'Alkota Professional Cleaning Chemistry | Master Formulations & Technical Data',
   description: 'Alkota UK professional industrial chemistry. Master formulations including TR-407, TR-404, TS-602, and SD-927 engineered for hot water pressure washers, Schedule 80 coils, and commercial bulk supply.',
 };
@@ -36,7 +37,7 @@ export default async function ProfessionalChemicalsHubPage() {
   const formulations = await getMasterFormulations();
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans selection:bg-alkota-orange selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans selection:bg-alkota-orange selection:text-white">
       <Navigation />
 
       {/* ── 01: HERO (Professional / B2B Technical Hub) ────────────────────────── */}

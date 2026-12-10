@@ -38,6 +38,7 @@ export default function PartCard({ part }: PartCardProps) {
             src={imageUrl}
             alt={part.name}
             fill
+            sizes="(max-width: 768px) 50vw, 25vw"
             className="object-contain p-4 transition-transform duration-500 group-hover:scale-110"
           />
         ) : (

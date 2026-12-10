@@ -80,7 +80,7 @@ export default async function SearchResultsPage({ searchParams }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
       
       {/* ── 01: SEARCH HEADER ── */}
       <section className="bg-[#0F172A] text-white pt-32 pb-12 px-6 sm:px-12 lg:px-24 border-b border-[#1E293B]">

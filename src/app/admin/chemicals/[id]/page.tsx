@@ -5,6 +5,10 @@ import { ArrowLeft } from 'lucide-react';
 import ChemicalForm from '../ChemicalForm';
 import { getChemicalBySlug, VERIFIED_CHEMICAL_PRODUCTS } from '@/lib/chemicals/seed-data';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function EditChemicalPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   

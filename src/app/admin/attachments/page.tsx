@@ -4,6 +4,10 @@ import { Plus, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import AttachmentRowActions from './AttachmentRowActions';
 import { VERIFIED_ATTACHMENTS } from '@/lib/attachments/seed-data';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function AttachmentsAdminPage() {
   const { data: dbItems } = await supabaseAdmin
     .from('attachments')

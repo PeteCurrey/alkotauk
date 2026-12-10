@@ -17,6 +17,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/chemicals/finder' },
   title: 'Chemical Match & Finder Wizard | Alkota UK',
   description: 'Interactive chemical matching tool for commercial fleets, agriculture, industrial degreasing, and aluminium acid restoration.',
 };
@@ -26,7 +27,7 @@ export default async function ChemicalFinderPage() {
   const products = await getRetailProducts();
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-sans">
       <Navigation />
       {/* ── HEADER HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-28 pb-14 px-6 sm:px-12 lg:px-24 border-b border-[#222]">

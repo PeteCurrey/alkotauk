@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/resources/hot-water-vs-cold-water' },
   title: 'Hot vs Cold Water Pressure Washers | Alkota UK',
   description: 'Understand the critical differences between hot and cold water pressure washers and which is right for your industry.',
 };
 
 export default function GuideHotVsCold() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-8 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

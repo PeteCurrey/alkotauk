@@ -4,6 +4,7 @@ import { ShieldCheck, CheckCircle2, Clock, Calendar, ArrowRight, Wrench, AlertCi
 import { PPM_SCHEDULES, SERVICE_PLANS } from '@/lib/service/seed-data';
 
 export const metadata = {
+  alternates: { canonical: '/service/planned-maintenance' },
   title: 'Planned Preventive Maintenance (PPM) | Alkota UK',
   description:
     'Structured planned maintenance schedules for Alkota hot water, cold water, and trailer cleaning systems. Condition audits, oil changes, burner tuning, and safety tests.',
@@ -15,7 +16,7 @@ export default function PlannedMaintenancePage() {
   const trailerSchedule = PPM_SCHEDULES['trailers'];
 
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

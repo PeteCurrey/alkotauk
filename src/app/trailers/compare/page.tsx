@@ -29,7 +29,7 @@ export default function TrailerComparePage() {
   ];
 
   return (
-    <main className="bg-alkota-black min-h-screen text-white">
+    <main id="main" className="bg-alkota-black min-h-screen text-white">
       <Navigation />
 
       <section className="pt-36 pb-20 px-6 max-w-7xl mx-auto">

@@ -15,6 +15,10 @@ import {
   Filter,
 } from 'lucide-react';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 export default async function AdminDealerApplicationsPage({

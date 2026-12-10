@@ -470,7 +470,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* Content Area */}
-        <main className="flex-1 px-6 pb-12 pt-2">
+        <main id="main" className="flex-1 px-6 pb-12 pt-2">
           {children}
         </main>
       </div>

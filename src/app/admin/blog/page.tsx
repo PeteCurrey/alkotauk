@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { Plus, Edit, Trash2, Eye } from 'lucide-react';
 import BlogActions from './BlogActions';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function BlogAdminPage() {
   const { data: posts } = await supabaseAdmin.from('blog_posts').select('*').order('created_at', { ascending: false });
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import SafeImage from '@/components/ui/SafeImage';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
@@ -495,8 +496,8 @@ export default function ComparisonClient({ allMachines, initialSlugs = [] }: Com
 
                   return (
                     <div>
-                      <div className="aspect-[16/10] w-full bg-[#FAF9F5] rounded border border-[#F1F3F5] mb-4 flex items-center justify-center overflow-hidden">
-                        <img src={imgUrl} alt={m.name} className="h-full w-full object-contain p-2" />
+                      <div className="relative aspect-[16/10] w-full bg-[#FAF9F5] rounded border border-[#F1F3F5] mb-4 flex items-center justify-center overflow-hidden">
+                        <SafeImage src={imgUrl} alt={m.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-contain p-2" />
                       </div>
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF6900]">
                         {modelCode}
@@ -627,8 +628,8 @@ export default function ComparisonClient({ allMachines, initialSlugs = [] }: Com
                       className="py-3 flex items-center justify-between gap-4 hover:bg-[#FAF9F5] px-3 rounded-lg transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-white rounded border border-[#E2E4E8] p-1 shrink-0 flex items-center justify-center overflow-hidden">
-                          <img src={imgUrl} alt={m.name} className="h-full w-full object-contain" />
+                        <div className="relative w-12 h-12 bg-white rounded border border-[#E2E4E8] p-1 shrink-0 flex items-center justify-center overflow-hidden">
+                          <SafeImage src={imgUrl} alt={m.name} fill sizes="48px" className="object-contain" />
                         </div>
                         <div>
                           <span className="font-mono text-[10px] font-bold text-[#FF6900] uppercase">

@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!build) return { title: 'Project Not Found | Alkota UK' };
 
   return {
-    title: `${build.title} — Alkota UK Case Study`,
+    title: `${build.title} | Alkota UK Case Study`,
     description: build.tagline,
     openGraph: {
-      title: `${build.title} — Alkota UK Case Study`,
+      title: `${build.title} | Alkota UK Case Study`,
       description: build.tagline,
       images: [build.heroImage]
     }
@@ -41,7 +41,7 @@ export default async function RealBuildDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="bg-white text-alkota-black min-h-screen">
+    <main id="main" className="bg-white text-alkota-black min-h-screen">
       <Navigation />
 
       {/* Hero (Cinematic Dark) */}

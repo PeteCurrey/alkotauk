@@ -12,12 +12,28 @@ const DEALER_PUBLIC_PATHS = [
   '/dealer/request',
 ];
 
+// Maintenance mode is a single boolean that changes a handful of times a year,
+// but middleware runs on every HTML request. An uncached fetch here lands
+// directly on TTFB for every visitor, so the result is memoised per worker.
+const MAINTENANCE_TTL_MS = 30_000;
+let maintenanceCache: { value: boolean; expires: number } | null = null;
+
 async function getMaintenanceMode(): Promise<boolean> {
+  const now = Date.now();
+  if (maintenanceCache && maintenanceCache.expires > now) {
+    return maintenanceCache.value;
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
   // If env vars are not configured, skip maintenance check
   if (!supabaseUrl || !key) return false;
+
+  const remember = (value: boolean) => {
+    maintenanceCache = { value, expires: Date.now() + MAINTENANCE_TTL_MS };
+    return value;
+  };
 
   try {
     const url = `${supabaseUrl}/rest/v1/site_settings?select=value&key=eq.maintenance_mode&limit=1`;
@@ -27,26 +43,23 @@ async function getMaintenanceMode(): Promise<boolean> {
         'apikey':        key,
         'Authorization': `Bearer ${key}`,
         'Accept':        'application/json',
-        'Cache-Control': 'no-cache, no-store',
-        'Pragma':        'no-cache',
       },
-      cache: 'no-store',
     });
 
     if (!response.ok) {
       console.error(`Middleware: Supabase returned ${response.status} for maintenance check`);
-      return false;
+      return remember(false);
     }
 
     const data = await response.json();
     if (Array.isArray(data) && data.length > 0) {
       const val = data[0]?.value;
-      return val === 'true' || val === true || val === '1' || val === 1;
+      return remember(val === 'true' || val === true || val === '1' || val === 1);
     }
-    return false;
+    return remember(false);
   } catch (err) {
     console.error('Middleware: getMaintenanceMode failed:', err);
-    return false;
+    return remember(false);
   }
 }
 
@@ -155,5 +168,9 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  // Keep middleware off anything that cannot be in maintenance mode: build output,
+  // the image optimiser, crawler files and any request for a file with an extension.
+  matcher: [
+    '/((?!_next/static|_next/image|assets/|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.[\\w]+$).*)',
+  ],
 };

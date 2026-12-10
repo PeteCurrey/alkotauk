@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/tools/configurator' },
   title: 'Custom Machinery & System Configurator | Alkota UK',
   description: 'Interactive machinery configurator. Specify custom motor voltages, fuel options, stainless steel coil wraps, hose reels, and chemical injection options.',
   openGraph: {

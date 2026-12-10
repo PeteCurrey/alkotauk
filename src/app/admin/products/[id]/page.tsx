@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import ProductForm from '../ProductForm';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { data: product } = await supabaseAdmin.from('products').select('*').eq('id', id).single();

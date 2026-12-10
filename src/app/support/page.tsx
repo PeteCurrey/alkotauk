@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BookOpen, Shield, Wrench, Settings, HelpCircle, GraduationCap, ClipboardList, Book } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/support' },
   title: 'Alkota UK Support Hub | Service, Warranty & Documentation',
   description: 'Access the Alkota UK support hub for manuals, warranty registration, service requests, and operator training.',
 };
@@ -21,7 +22,7 @@ export default function SupportHubPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
       <Navigation />
       <div className="container mx-auto max-w-7xl px-6 flex-1 mb-24">
         <div className="mb-20 text-center">

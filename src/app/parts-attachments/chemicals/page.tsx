@@ -11,6 +11,7 @@ import { ArrowRight, Truck, ShieldCheck, FileText, Phone } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parts-attachments/chemicals' },
   title: 'Alkota UK Cleaning Chemistry Store | Professional TFR & Degreasers',
   description: 'Hot water accelerated commercial vehicle traffic film removers (RoadForce), heavy plant degreasers (GreaseCut), aluminium brighteners (AlumaRestore), and coil descalers.',
   openGraph: {
@@ -24,7 +25,7 @@ export default async function ChemicalsStorefrontPage() {
   const allProducts = await getRetailProducts();
 
   return (
-    <main className="min-h-screen bg-[#F4F1EA] text-[#1A1917] font-sans selection:bg-[#FF6900] selection:text-white">
+    <main id="main" className="min-h-screen bg-[#F4F1EA] text-[#1A1917] font-sans selection:bg-[#FF6900] selection:text-white">
       {/* ── 01: FULL-BLEED CHEMICAL OPENING HERO ── */}
       <ChemicalStorefrontHero />
 

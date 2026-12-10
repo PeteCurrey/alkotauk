@@ -201,7 +201,7 @@ export default function TrailersPage() {
   const towOk = towCapKg >= 3500 ? 'Your vehicle can tow the maximum 3,500kg MAM Alkota Heavy Tandem Rig.' : towCapKg >= 2700 ? `Your vehicle (${towCapKg}kg capacity) can tow our 2,700kg Tandem rig with a ${towCapKg - 2700}kg reserve.` : towCapKg >= 1500 ? `Your vehicle (${towCapKg}kg capacity) is suited to our compact 1,500kg Single Axle rig.` : null;
 
   return (
-    <main className="bg-alkota-black overflow-x-hidden">
+    <main id="main" className="bg-alkota-black overflow-x-hidden">
       <Navigation />
 
       {/* ─── 01. HERO ───────────────────────────────────────────────────────── */}

@@ -4,6 +4,7 @@ import { ShieldCheck, CheckCircle2, FileText, ArrowRight, Shield, Bell, Wrench }
 import MachineRegistrationForm from '@/components/service/MachineRegistrationForm';
 
 export const metadata = {
+  alternates: { canonical: '/service/machine-registration' },
   title: 'Register Your Machine | Alkota UK',
   description:
     'Register your Alkota pressure washer serial number to activate the 7-Year Heating Coil Warranty, link verified parts manuals, and enable digital service records.',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function MachineRegistrationPage() {
   return (
-    <main className="bg-[#FAF9F5] text-alkota-black">
+    <main id="main" className="bg-[#FAF9F5] text-alkota-black">
       {/* ── HERO ── */}
       <section className="bg-[#0A0A0A] text-white pt-32 pb-20 px-6 sm:px-12 lg:px-24 border-b border-[#222]">
         <div className="max-w-7xl mx-auto">

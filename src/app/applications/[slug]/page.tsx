@@ -38,7 +38,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
 
   if (!app?.name) {
     return (
-      <main className="min-h-screen bg-alkota-black pt-32 text-white">
+      <main id="main" className="min-h-screen bg-alkota-black pt-32 text-white">
         <Navigation />
         <div className="container mx-auto px-6 text-center">
           <h1 className="text-4xl text-alkota-orange font-barlow-condensed italic font-black">Application Not Found</h1>
@@ -63,6 +63,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
             src={bgUrl}
             alt={app.name}
             fill
+            sizes="100vw"
             priority
             className="object-cover object-center grayscale mix-blend-multiply transition-transform duration-1000"
           />
@@ -100,10 +101,12 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
                   className="group block bg-white p-10 transition-all hover:bg-alkota-bg no-underline"
                 >
                   <div className="aspect-[16/10] overflow-hidden mb-8 bg-alkota-bg relative">
-                     <img 
-                       src={machine.heroImage ? urlFor(machine.heroImage).url() : "https://alkota.co.uk/assets/hot-water-pressure-washer-DHE0Q-_H.png"} 
+                     <Image
+                       src={machine.heroImage ? urlFor(machine.heroImage).url() : "https://alkota.co.uk/assets/hot-water-pressure-washer-DHE0Q-_H.png"}
                        alt={machine.name}
-                       className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                       fill
+                       sizes="(max-width: 768px) 100vw, 33vw"
+                       className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                      />
                      <div className="absolute inset-x-0 bottom-0 h-[2px] bg-alkota-orange transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                   </div>

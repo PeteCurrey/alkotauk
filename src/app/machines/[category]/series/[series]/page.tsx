@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: SeriesPageProps): Promise<Met
       canonical: `https://alkota.co.uk/machines/${toCategoryRoute(category)}/series/${series.slug}`,
     },
     openGraph: {
-      title: `${series.displayName} — Alkota UK Industrial Fleet`,
+      title: `${series.displayName} | Alkota UK Industrial Fleet`,
       description,
       type: 'website',
       images: series.representativeImage ? [series.representativeImage] : [],
@@ -91,7 +91,7 @@ export default async function SeriesDetailPage({ params }: SeriesPageProps) {
   const otherSeries = siblingSeries.filter(s => s.slug !== series.slug);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1A18] font-normal pb-0">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1A18] font-normal pb-0">
       <Navigation />
 
       {/* ── 01. SERIES HEADER & SPECIFICATION DOSSIER ─────────────────────── */}

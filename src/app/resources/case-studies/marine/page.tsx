@@ -126,7 +126,7 @@ export default function MarineCaseStudyPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F7F4] text-alkota-black font-normal overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-[#F8F7F4] text-alkota-black font-normal overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

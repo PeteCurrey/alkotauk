@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { HardHat, Truck, Droplets, Layers, Home, Settings, ShieldCheck, Eraser, Activity, GitMerge, Snowflake } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/applications' },
   title: 'Applications | Alkota UK Industrial Pressure Washers',
   description: 'Discover how Alkota UK pressure washers provide the ultimate cleaning solutions for various industrial applications including heavy equipment, degreasing, and food hygiene.',
 };
@@ -33,7 +34,7 @@ export default async function ApplicationsPage() {
   const applications = await safeFetch(query, []);
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24">
       <Navigation />
       
       <div className="mx-auto max-w-7xl px-6">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wash-plant/service-maintenance' },
   title: 'Wash Plant Service, PPM & Maintenance Contracts | Alkota UK',
   description: 'Nationwide maintenance contracts, planned preventative maintenance (PPM), and emergency engineering support for commercial wash plant installations and recycling systems.',
   openGraph: {

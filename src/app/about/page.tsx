@@ -6,13 +6,14 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Alkota UK | Handcrafted Cleaning Systems Since 1964',
   description: 'Alkota has been building industrial pressure washing equipment in Alcester, South Dakota since 1964. 60 years of craft, 150+ years of combined engineering experience, and a machine that bored through half a mile of Antarctic ice.',
 };
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-alkota-bg overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg overflow-x-hidden">
       <Navigation />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}

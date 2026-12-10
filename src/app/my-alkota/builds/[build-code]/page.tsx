@@ -104,7 +104,7 @@ export default function CustomerBuildTrackerPage({
       </section>
 
       {/* ── MAIN BODY ── */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 py-16 space-y-16">
+      <main id="main" className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 py-16 space-y-16">
         {/* ── IF NOT DELIVERED: SHOW PRODUCTION TIMELINE ── */}
         {!isDelivered && (
           <section className="space-y-8">

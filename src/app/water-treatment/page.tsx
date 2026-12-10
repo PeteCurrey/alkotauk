@@ -311,7 +311,7 @@ export default function WaterTreatmentFlagshipPage() {
   const recommendation = getRecommendation();
 
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden pt-28 sm:pt-32 pb-0">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden pt-28 sm:pt-32 pb-0">
       <Navigation />
 
       {/* ─── CHAPTER 01: PREMIUM CATEGORY HERO ────────────────────────────────── */}

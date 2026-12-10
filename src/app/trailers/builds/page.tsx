@@ -19,7 +19,7 @@ export default function RealBuildsArchivePage() {
   });
 
   return (
-    <main className="bg-white text-alkota-black min-h-screen">
+    <main id="main" className="bg-white text-alkota-black min-h-screen">
       <Navigation />
 
       {/* Hero (Cinematic Dark) */}

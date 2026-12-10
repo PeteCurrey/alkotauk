@@ -1,13 +1,14 @@
 import Navigation from '@/components/Navigation';
 
 export const metadata = {
+  alternates: { canonical: '/support/wash-plant-management' },
   title: 'Wash Plant Management | Alkota UK',
   description: 'Enterprise fleet management, lifecycle planning, and Planned Preventative Maintenance (PPM) for multi-site wash operations.',
 };
 
 export default function WashPlantPage() {
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-24 text-white">
       <Navigation />
       <div className="container mx-auto max-w-4xl px-6">
         <h1 className="mb-6 text-5xl font-black uppercase italic tracking-tighter sm:text-7xl">

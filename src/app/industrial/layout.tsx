@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/industrial' },
   title: 'Heavy Industrial Cleaning Infrastructure & Turnkey Plant Installations | Alkota UK',
   description: 'Heavy industrial cleaning engineering for UK sectors: containerised cleaning plant rooms, automated rig mat washers, multi-bay fixed wash installations, and site commissioning.',
   openGraph: {

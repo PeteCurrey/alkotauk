@@ -54,7 +54,7 @@ export default function WarrantyPage() {
   };
 
   return (
-    <main className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
+    <main id="main" className="min-h-screen bg-alkota-black pt-32 pb-0 text-white flex flex-col justify-between">
       <Navigation />
 
       <div className="container mx-auto max-w-5xl px-6 flex-1 pb-24">

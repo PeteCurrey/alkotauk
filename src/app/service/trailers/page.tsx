@@ -3,13 +3,14 @@ import { ArrowRight, Wrench, ShieldCheck, Clock, CheckCircle2, Flame, Droplets, 
 import { TRAILER_SERVICE_SCHEDULE, TRAILER_SERVICE_PLANS } from '@/lib/trailers/service-data';
 
 export const metadata = {
+  alternates: { canonical: '/service/trailers' },
   title: 'Trailer Service, PPM & Lifecycle Maintenance | Alkota UK',
   description: 'Planned preventative maintenance (PPM), annual IVA inspections, burner descaling, ceramic pump overhauls, and winterisation for Alkota mobile cleaning systems.'
 };
 
 export default function TrailerServicePage() {
   return (
-    <main className="bg-white text-alkota-black min-h-screen">
+    <main id="main" className="bg-white text-alkota-black min-h-screen">
 
       {/* Hero (Cinematic Dark) */}
       <section className="pt-36 pb-20 px-6 border-b border-alkota-iron bg-[#0A0A0A] text-white">

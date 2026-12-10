@@ -14,6 +14,10 @@ import {
 } from 'lucide-react';
 import StagingTableActions from './StagingTableActions';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 interface PageProps {

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Target, Factory, Zap, Cloud, Loader2, ArrowRight } from 'lucide-react';
 import { client } from '@/sanity/client';
 import Link from 'next/link';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface Option {
   id: string;
@@ -201,10 +202,12 @@ export default function MachineMatch() {
                               className="group flex flex-col bg-white p-6 transition-all hover:bg-alkota-steel/40 no-underline"
                           >
                               <div className="relative aspect-[16/10] overflow-hidden mb-6 bg-alkota-bg rounded-[5px]">
-                                  <img 
+                                  <SafeImage
                                       src={machine.heroImage?.asset?.url || 'https://alkota.co.uk/assets/hot-water-pressure-washer-DHE0Q-_H.png'}
                                       alt={machine.name}
-                                      className="h-full w-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 font-barlow-condensed"
+                                      fill
+                                      sizes="(max-width: 768px) 100vw, 33vw"
+                                      className="object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
                                   />
                                   <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent" />
                                   <div className="absolute bottom-4 left-4">

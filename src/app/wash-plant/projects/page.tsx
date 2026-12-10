@@ -9,11 +9,14 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wash-plant/projects' },
   title: 'Wash Plant Projects & Case Studies | Alkota UK',
   description: 'Explore Alkota UK industrial wash plant installations across fleet depots, access matting, heavy mining de-mucking, and manufacturing facilities.',
 };
 
-export const dynamic = 'force-dynamic';
+// Directory content with no per-request input: serve from the CDN and
+// refresh in the background every 5 minutes instead of rendering per visit.
+export const revalidate = 300;
 
 export default async function WashPlantProjectsPage() {
   let dbProjects: any[] = [];
@@ -34,7 +37,7 @@ export default async function WashPlantProjectsPage() {
   const projectsToDisplay = dbProjects;
 
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-0 px-6 sm:px-12">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black pt-20 pb-0 px-6 sm:px-12">
       <WashPlantSchema
         pageTitle="Wash Plant Projects & Case Studies | Alkota UK"
         pageDescription="Explore Alkota UK industrial wash plant installations across fleet depots, access matting, heavy mining de-mucking, and manufacturing facilities."

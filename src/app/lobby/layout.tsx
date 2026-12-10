@@ -3,6 +3,7 @@ import LobbyHeader from '@/components/lobby/LobbyHeader';
 import LobbyFooter from '@/components/lobby/LobbyFooter';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/lobby' },
   title: {
     template: '%s | The Lobby — Alkota UK',
     default: 'The Lobby | Alkota UK Engineering Intelligence & Industry Platform',
@@ -27,7 +28,7 @@ export default function LobbyLayout({
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#1A1A18] selection:bg-[#FF6900] selection:text-white font-normal">
       <LobbyHeader />
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <LobbyFooter />
     </div>
   );

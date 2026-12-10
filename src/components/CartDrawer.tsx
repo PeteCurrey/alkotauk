@@ -99,7 +99,7 @@ export default function CartDrawer() {
                   {/* Image */}
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-alkota-iron bg-alkota-steel/30 rounded-[5px]">
                     {item.image ? (
-                      <Image src={item.image} alt={item.name} fill className="object-contain p-2" />
+                      <Image src={item.image} alt={item.name} fill sizes="80px" className="object-contain p-2" />
                     ) : (
                       <div className="flex h-full items-center justify-center">
                         <ShoppingBag className="h-8 w-8 text-alkota-iron" />

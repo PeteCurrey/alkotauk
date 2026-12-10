@@ -6,6 +6,10 @@ import {
 } from 'lucide-react';
 import { CANONICAL_CATEGORIES } from '@/lib/products';
 
+// Private, database-backed route: never prerender at build time.
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 0;
 
 const CATEGORY_ICONS: Record<string, any> = {

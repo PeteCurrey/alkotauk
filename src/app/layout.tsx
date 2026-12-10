@@ -18,10 +18,34 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const SITE_URL = 'https://alkota.co.uk';
+const SITE_NAME = 'Alkota UK';
+const DEFAULT_TITLE = 'Alkota UK | The Platinum Standard in Industrial Cleaning';
+const DEFAULT_DESCRIPTION =
+  'Highest quality hot water pressure washers, custom trailers, and industrial cleaning equipment. Born in South Dakota, built for the UK.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://alkota.co.uk'),
-  title: "Alkota UK | The Platinum Standard in Industrial Cleaning",
-  description: "Highest quality hot water pressure washers, custom trailers, and industrial cleaning equipment. Born in South Dakota, built for the UK.",
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_GB',
+    url: SITE_URL,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ['/og-image.jpg'],
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -40,6 +64,35 @@ import PartsRequestDrawer from "@/components/parts/PartsRequestDrawer";
 import CartDrawer from "@/components/CartDrawer";
 import { ComparisonProvider } from "@/lib/comparison/context";
 import ComparisonDock from "@/components/comparison/ComparisonDock";
+import PauseOnHidden from "@/components/motion/PauseOnHidden";
+
+// Site-level entity data. Lives in the root layout so every route carries it,
+// not just the homepage.
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      description:
+        'Premium American-built industrial pressure washers, steam cleaners, aqueous parts washers, and bespoke wash plant systems in the UK.',
+      telephone: '+44-7912-506738',
+      email: 'sales@alkota.co.uk',
+      address: { '@type': 'PostalAddress', addressCountry: 'GB' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: 'en-GB',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -49,6 +102,12 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${workSans.variable} ${ibmPlexMono.variable}`}>
       <body className="bg-alkota-bg text-alkota-black min-h-screen flex flex-col font-normal antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
+        <a href="#main" className="skip-to-content">Skip to main content</a>
+        <PauseOnHidden />
         <SessionProvider>
           <CartProvider>
             <PartsRequestProvider>

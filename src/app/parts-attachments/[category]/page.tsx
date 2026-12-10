@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://alkota.co.uk/parts-attachments/${categorySlug}`,
     },
     openGraph: {
-      title: `${name} — Genuine Spares & Attachments | Alkota UK`,
+      title: `${name} | Genuine Spares & Attachments | Alkota UK`,
       description: desc,
       url: `https://alkota.co.uk/parts-attachments/${categorySlug}`,
     },
@@ -199,7 +199,7 @@ export default async function CategoryBrowsePage({ params, searchParams }: PageP
   const hasActiveFilters = Boolean(selectedBrand || isAvailableOnly || priceType !== 'all' || searchQuery);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-[#1A1917] pb-24 font-sans selection:bg-[#FF6900] selection:text-white">
       
       {/* ── 01: BREADCRUMBS & CATEGORY HEADER ── */}
       <section className="bg-white border-b border-[#E8E6DF] pt-32 pb-12 px-6 sm:px-12 lg:px-24">

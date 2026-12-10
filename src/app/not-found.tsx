@@ -5,7 +5,7 @@ import { ArrowRight, Compass } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black flex flex-col justify-between pt-32">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black flex flex-col justify-between pt-32">
       <Navigation />
       <div className="mx-auto max-w-2xl px-6 py-20 text-center space-y-6">
         <div className="inline-block p-3 bg-alkota-orange/10 text-alkota-orange border border-alkota-orange/30">

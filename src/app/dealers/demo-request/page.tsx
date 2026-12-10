@@ -68,6 +68,7 @@ function DemoRequestInner() {
             src="/assets/hot-water-gauge-hero.jpg"
             alt="Alkota On-Site Demonstration Vehicle"
             fill
+            sizes="100vw"
             priority
             className="object-cover object-center opacity-30"
           />

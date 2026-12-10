@@ -27,7 +27,7 @@ export default function AlkotaUKPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
       <ReadingProgress />
       <Navigation />
 

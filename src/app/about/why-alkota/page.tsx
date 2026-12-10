@@ -24,7 +24,7 @@ export default function WhyAlkotaPage() {
     },
     {
       num: '02',
-      title: 'Serviceability First — Zero Lock-In',
+      title: 'Serviceability First, Zero Lock-In',
       desc: 'Wide-open service layouts, standard industrial couplings, and proven General / AR pumps mean your engineer isn’t fighting proprietary fasteners or sealed disposable assemblies.',
     },
     {
@@ -40,7 +40,7 @@ export default function WhyAlkotaPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
+    <main id="main" className="min-h-screen bg-[#FAF9F5] text-alkota-black font-normal">
       <ReadingProgress />
       <Navigation />
 

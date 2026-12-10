@@ -48,7 +48,7 @@ export default function EngineeringBrief() {
   const handlePrev = () => setActiveSection(prev => Math.max(prev - 1, 0));
 
   return (
-    <main className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
+    <main id="main" className="min-h-screen bg-alkota-bg text-alkota-black overflow-x-hidden">
       <Navigation />
 
       <section className="relative pt-40 pb-24 px-6 overflow-hidden">

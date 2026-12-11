@@ -294,6 +294,115 @@ export function formatBtu(p: Product): SpecValue {
   };
 }
 
+// ── Free-text imperial conversion for extra_specs ─────────────────────────────
+
+/**
+ * extra_specs values arrive as free text copied from the US manufacturer data
+ * ("96 ft", "40 gal", "120 gal/hour", "1000 lbs", "3/8\" x 50'", "250°F").
+ * The main spec table converts its own typed fields, but these strings used to
+ * render verbatim, so a UK buyer saw US gallons, pounds, feet and Fahrenheit
+ * with no metric equivalent. This rewrites the quantities in place and keeps
+ * the original in brackets, so nothing is lost and nothing is invented:
+ * every number shown is derived from the manufacturer's own figure.
+ *
+ * US liquid gallons throughout, which is what alkota.com publishes.
+ */
+
+const US_GALLON_L = 3.785411784;
+const LB_KG = 0.45359237;
+const FT_M = 0.3048;
+const IN_MM = 25.4;
+const BTU_KW = 3412.142;
+const PSI_BAR = 14.5037738;
+const CUFT_M3 = 0.0283168466;
+const HP_KW = 0.745699872;
+
+function num(raw: string): number {
+  // handles "1,000" and fractions such as "3/8" or "1 1/2"
+  const t = raw.replace(/,/g, '').trim();
+  const mixed = t.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if (mixed) return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
+  const frac = t.match(/^(\d+)\/(\d+)$/);
+  if (frac) return Number(frac[1]) / Number(frac[2]);
+  return Number(t);
+}
+
+function tidy(n: number): string {
+  if (!isFinite(n)) return '';
+  if (Math.abs(n) >= 100) return Math.round(n).toLocaleString();
+  if (Math.abs(n) >= 10) return (Math.round(n * 10) / 10).toString();
+  return (Math.round(n * 100) / 100).toString();
+}
+
+type Rule = { re: RegExp; to: (n: number) => string };
+
+/**
+ * A value that already states metric is left alone, so figures such as
+ * "138°C (250°F) rise" are not converted a second time.
+ */
+const ALREADY_METRIC = /°\s?C|\bbar\b|\bkW\b|\bL\s?\/|\blitres?\b|\bmm\b|\bkg\b|m³/i;
+
+// Order matters: compound units before their bare forms.
+const RULES: Rule[] = [
+  { re: /(\d[\d,./\s]*)\s*(?:gal|gallons?)\s*(?:\/|per\s+)\s*(?:h|hr|hour)\b/gi, to: n => `${tidy(n * US_GALLON_L)} L/hr` },
+  { re: /(\d[\d,./\s]*)\s*(?:gph)\b/gi,                                            to: n => `${tidy(n * US_GALLON_L)} L/hr` },
+  { re: /(\d[\d,./\s]*)\s*(?:gal|gallons?)\s*(?:\/|per\s+)\s*(?:m|min|minute)\b/gi, to: n => `${tidy(n * US_GALLON_L)} L/min` },
+  { re: /(\d[\d,./\s]*)\s*(?:gpm)\b/gi,                                            to: n => `${tidy(n * US_GALLON_L)} L/min` },
+  { re: /(\d[\d,./\s]*)\s*(?:gal|gallons?)\b/gi,                                    to: n => `${tidy(n * US_GALLON_L)} L` },
+  { re: /(\d[\d,./\s]*)\s*(?:cu\.?\s?ft|ft³|cubic\s+feet)\s*(?:\/|per\s+)\s*(?:h|hr|hour)\b/gi, to: n => `${tidy(n * CUFT_M3)} m³/hr` },
+  { re: /(\d[\d,./\s]*)\s*(?:lbs?|pounds?)\b/gi,                                    to: n => `${tidy(n * LB_KG)} kg` },
+  { re: /(\d[\d,./\s]*)\s*(?:btu)\b/gi,                                             to: n => `${tidy(n / BTU_KW)} kW` },
+  { re: /(\d[\d,./\s]*)\s*(?:psi)\b/gi,                                             to: n => `${tidy(n / PSI_BAR)} bar` },
+  { re: /(\d[\d,./\s]*)\s*°?\s*F\b/g,                                              to: n => `${tidy((n - 32) * 5 / 9)}°C` },
+  { re: /(\d[\d,./\s]*)\s*(?:hp|horsepower)\b/gi,                                   to: n => `${tidy(n * HP_KW)} kW` },
+  { re: /(\d[\d,./\s]*)\s*(?:ft|feet|foot)\b/gi,                                    to: n => `${tidy(n * FT_M)} m` },
+  { re: /(\d[\d,./\s]*)\s*(?:in|inch|inches)\b/gi,                                  to: n => `${tidy(n * IN_MM)} mm` },
+  { re: /(\d[\d,./\s]*)\s*"/g,                                                       to: n => `${tidy(n * IN_MM)} mm` },
+  { re: /(\d[\d,./\s]*)\s*'/g,                                                       to: n => `${tidy(n * FT_M)} m` },
+];
+
+export function convertSpecText(value: string, unit: UnitSystem = 'metric'): string {
+  if (unit !== 'metric' || !value) return value;
+  if (ALREADY_METRIC.test(value)) return value;
+
+  let converted = value;
+  let changed = false;
+
+  // Ranges first ("5-8 GPM", "5-8* GPM"), so both ends are converted together
+  // rather than leaving a mixed "5 to 30.3 L/min".
+  for (const rule of RULES) {
+    const rangeRe = new RegExp(
+      String.raw`(\d[\d,./]*)\s*(?:-|–|to)\s*` + rule.re.source.replace(/^\(\\d\[\\d,\.\/\\s\]\*\)/, String.raw`(\d[\d,./]*)\s*\*?`),
+      rule.re.flags
+    );
+    converted = converted.replace(rangeRe, (match, lo: string, hi: string) => {
+      const a = num(lo);
+      const b = num(hi);
+      if (!isFinite(a) || !isFinite(b)) return match;
+      const loOut = rule.to(a);
+      const hiOut = rule.to(b);
+      if (!loOut || !hiOut) return match;
+      changed = true;
+      // keep only the unit from the upper bound: "18.9 to 30.3 L/min"
+      return `${loOut.replace(/[^\d.,]+$/, '').trim()} to ${hiOut}`;
+    });
+  }
+
+  for (const rule of RULES) {
+    converted = converted.replace(rule.re, (match, captured: string) => {
+      const n = num(captured);
+      if (!isFinite(n)) return match;
+      const out = rule.to(n);
+      if (!out) return match;
+      changed = true;
+      return out;
+    });
+  }
+
+  if (!changed) return value;
+  return `${converted} (${value})`;
+}
+
 // ── Deduplicate extra_specs by label ──────────────────────────────────────────
 
 export function dedupeExtraSpecs(

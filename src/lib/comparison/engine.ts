@@ -1,4 +1,5 @@
 import { Product } from '@/lib/products';
+import { convertSpecText } from '@/lib/spec-format';
 import { UnitSystem, SpecValue, SpecRow, SpecGroup, ComparisonHighlight } from './types';
 
 /**
@@ -304,8 +305,8 @@ export function buildComparisonGroups(machines: Product[], unit: UnitSystem): Sp
           const values: Record<string, SpecValue> = {};
           for (const other of machines) {
             const found = other.extra_specs?.find(es => es.label.toLowerCase().trim() === normKey);
-            values[other.slug] = found 
-              ? { display: found.value, raw: found.value, isSpecified: true }
+            values[other.slug] = found
+              ? { display: convertSpecText(found.value, unit), raw: found.value, isSpecified: true }
               : { display: 'Not specified', raw: null, isSpecified: false };
           }
           specialMap.set(normKey, {

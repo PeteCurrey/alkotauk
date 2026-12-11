@@ -20,6 +20,7 @@ import {
   formatFuelConsumption,
   formatCoilLength,
   dedupeExtraSpecs,
+  convertSpecText,
   categoryHasHeating,
   categoryHasPressure,
   categoryHasFlow,
@@ -33,6 +34,8 @@ const SKIP_EXTRA_LABELS = new Set([
   'coil type', 'coil construction type', 'flow rate', 'pressure', 'operating pressure',
   'water flow', 'voltage', 'temperature', 'btu', 'btu rating', 'heating fuel', 'fuel source',
   'fuel consumption', 'fuel tank capacity', 'weight', 'dimensions',
+  // these were rendering a second time, imperial-only, under the converted row
+  'coil length', 'max temperature', 'max. temperature', 'motor', 'motor type',
 ]);
 
 function Row({ label, value }: { label: string; value: SpecValue }) {
@@ -188,7 +191,7 @@ export default function MachineSpecTable({ machine, modelCode }: Props) {
                   {s.label}
                 </span>
                 <span className="font-inter text-xs font-semibold text-alkota-black">
-                  {s.value}
+                  {convertSpecText(s.value, unit)}
                 </span>
               </div>
             ))}

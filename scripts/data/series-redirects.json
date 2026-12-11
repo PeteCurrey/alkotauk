@@ -1,0 +1,58 @@
+[
+  {
+    "from": "aluminum-frame-cold-water-power-washers",
+    "to": "challenger-cold-water-series"
+  },
+  {
+    "from": "belt-driven-power-washers-with-triplex-pump",
+    "to": "ax4-belt-drive-series"
+  },
+  {
+    "from": "cold-water-electric-power-washer",
+    "to": "s-series-electric"
+  },
+  {
+    "from": "cold-water-pressure-washer-for-farms",
+    "to": "hhs-series"
+  },
+  {
+    "from": "compact-hot-water-pressure-washers",
+    "to": "narrow-self-contained-gas-driven-oil-fired"
+  },
+  {
+    "from": "electric-driven-oil-fired-hot-water-pressure-washer",
+    "to": "x4-belt-drive-series"
+  },
+  {
+    "from": "gasoline-driven-oil-fired-hot-water-pressure-washer",
+    "to": "xd4-direct-drive-series"
+  },
+  {
+    "from": "high-volume-pressure-washers",
+    "to": "wash-cannon-series"
+  },
+  {
+    "from": "hot-water-pressure-washer-gas-fired-x4-portable",
+    "to": "gas-fired-x4-series"
+  },
+  {
+    "from": "industrial-cold-water-high-pressure-washer",
+    "to": "bd-industrial-series"
+  },
+  {
+    "from": "industrial-diesel-steam-heated-pressure-washers",
+    "to": "ded-big-boy-diesel-engine-drive-series"
+  },
+  {
+    "from": "industrial-series",
+    "to": "ged-12-volt-skid-series"
+  },
+  {
+    "from": "lp-and-natural-gas-hot-water-pressure-washers",
+    "to": "gas-fired-series"
+  },
+  {
+    "from": "wash-bay-cabinet-cold-water-pressure-washer",
+    "to": "wash-bay-series"
+  }
+]

@@ -23,15 +23,18 @@ export async function POST(req: NextRequest) {
     if (adminPasswordPlain) {
       valid = password === adminPasswordPlain;
     } else {
-      // Path 2: bcrypt hash comparison.
-      // Set ADMIN_PASSWORD_HASH in the environment. Generate one with:
+      // Path 2: bcrypt hash comparison. There is deliberately no fallback
+      // hash: the one that used to be here was committed to a public
+      // repository alongside its plaintext password. Generate a new one with:
       //   node -e "console.log(require('bcryptjs').hashSync(process.argv[1],12))" 'your-password'
-      // The literal below is a fallback that was committed to a public
-      // repository together with the plaintext password in this comment, so
-      // that password must be treated as compromised and changed everywhere.
-      const hash =
-        process.env.ADMIN_PASSWORD_HASH ||
-        '$2b$12$xQkJ3vVz7nHQdGkPwR6uFOp5YRHE8IbHx9HkEMmPJXLBzNwW0YKOi';
+      const hash = process.env.ADMIN_PASSWORD_HASH;
+      if (!hash) {
+        console.error('ADMIN_PASSWORD_HASH is not set, so admin sign in is disabled.');
+        return NextResponse.json(
+          { error: 'Sign in is not configured. Please contact the site administrator.' },
+          { status: 503 },
+        );
+      }
       valid = await bcrypt.compare(password, hash);
     }
 

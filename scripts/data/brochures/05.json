@@ -1,0 +1,4 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_XD4__Direct_Drive_Series_Alkota_03_24.pdf page 2, read visually 11 Dec 2026. Weight is given as shipping weight. Fuel tank, pump and coil come from the series Standard Features list, which applies to every model on the chart.",
+  "4405XB4": {"part_number": "4405XB-00P000", "gpm": 4, "psi": 4000, "burner_voltage": "12 Volt", "max_temp_f": 210, "engine": "GX390 Honda, Electric Start", "drive": "Belt Drive", "dimensions_in": "33\" W x 46\" L x 46\" H", "shipping_weight_lbs": 570, "fuel_tank_gal": 8, "pump": "General Plunger Pump", "coil": "Schedule 80 Hydro Insulated"}
+}

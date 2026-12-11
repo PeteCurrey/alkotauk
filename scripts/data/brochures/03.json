@@ -1,0 +1,10 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_All_Electric_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Electrically heated, so no burner BTU. Heat Rise is a rise above inlet temperature, not a maximum temperature, so it is recorded as a spec row rather than max_temp_c.",
+  "2148": {"gpm": 2.0, "psi": 1400, "hp": 2.0,  "heat_rise_f": 85,  "amps_230_3ph": 70,  "amps_460_3ph": 35,  "pump": "GP Triplex", "dimensions_in": "34\" L x 24\" W x 37\" H", "weight_lbs": 375, "chemical": "Precise Metered"},
+  "3158": {"gpm": 3.0, "psi": 1500, "hp": 3.0,  "heat_rise_f": 110, "amps_230_3ph": 130, "amps_460_3ph": 65,  "pump": "GP Triplex", "dimensions_in": "34\" L x 24\" W x 37\" H", "weight_lbs": 375, "chemical": "Precise Metered"},
+  "4108": {"gpm": 4.0, "psi": 1000, "hp": 3.0,  "heat_rise_f": 85,  "amps_230_3ph": 130, "amps_460_3ph": 65,  "pump": "GP Triplex", "dimensions_in": "34\" L x 24\" W x 37\" H", "weight_lbs": 375, "chemical": "Precise Metered"},
+  "4258": {"gpm": 4.0, "psi": 2500, "hp": 7.5,  "heat_rise_f": 85,  "amps_230_3ph": 140, "amps_460_3ph": 70,  "pump": "GP Triplex", "dimensions_in": "34\" L x 24\" W x 37\" H", "weight_lbs": 530, "chemical": "Precise Metered", "_conflict": "brochure says 4.0 GPM, the product page attributes table says 3.5 GPM"},
+  "4358": {"gpm": 3.8, "psi": 3500, "hp": 10.0, "heat_rise_f": 90,  "amps_230_3ph": 150, "amps_460_3ph": 75,  "pump": "GP Triplex", "dimensions_in": "34\" L x 24\" W x 37\" H", "weight_lbs": 530, "chemical": "Precise Metered"},
+  "8208": {"gpm": 8.0, "psi": 2000, "hp": 10.0, "heat_rise_f": 90,  "amps_230_3ph": null, "amps_460_3ph": 130, "pump": "GP Triplex", "dimensions_in": "46\" L x 24\" W x 47\" H", "weight_lbs": 700, "chemical": "Precise Metered", "_note": "230V 3 phase not available"},
+  "8308": {"gpm": 8.0, "psi": 3000, "hp": 20.0, "heat_rise_f": 85,  "amps_230_3ph": null, "amps_460_3ph": 130, "pump": "GP Triplex", "dimensions_in": "46\" L x 24\" W x 47\" H", "weight_lbs": 725, "chemical": "Precise Metered", "_note": "230V 3 phase not available"}
+}

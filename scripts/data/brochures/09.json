@@ -1,0 +1,5 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_SG_Gasoline_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026.",
+  "337S": {"gpm": 3.4, "psi": 3000, "engine": "Kohler KD440 Diesel Electric Start", "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank": "5.3 Quarts", "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "29 1/4\" W x 49\" L x 35\" H", "weight_lbs": 435},
+  "435S": {"gpm": 4,   "psi": 3000, "engine": "Honda GX390, Electric Start",        "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 1.6, "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "29 1/4\" W x 49\" L x 35\" H", "weight_lbs": 345}
+}

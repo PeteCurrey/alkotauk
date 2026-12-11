@@ -1,0 +1,6 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_SG_Diesel_Series_Alkota_4_24.pdf page 2, read visually 11 Dec 2026.",
+  "557S": {"gpm": 5, "psi": 5000, "engine": "Kohler KDW1003 Diesel (Electric)", "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 8.5, "drive": "Belt", "dimensions_in": "45\" W x 45\" L x 42\" H", "weight_lbs": 725},
+  "837S": {"gpm": 8, "psi": 3000, "engine": "Kohler KDW1003 Diesel (Electric)", "hose": "1/2\" x 50'", "wand": "Trigger", "fuel_tank_gal": 8.5, "drive": "Belt", "dimensions_in": "45\" W x 45\" L x 42\" H", "weight_lbs": 750},
+  "_537SK_not_mapped": "The 537SK product page links this brochure, whose chart lists a 537S, not a 537SK. Both are 5 GPM at 3500 PSI, and the UK catalogue already holds a separate 537S, so the two codes are not treated as the same machine. 537SK keeps its page specs only, pending confirmation of what the K suffix denotes."
+}

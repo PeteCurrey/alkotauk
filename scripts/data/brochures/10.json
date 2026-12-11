@@ -1,0 +1,10 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_SM_Gasoline_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Engine driven cold water, so no voltage, phase, amperage or BTU.",
+  "445SM":  {"gpm": 4,   "psi": 4000, "engine": "18 HP, Vanguard, Electric Start",  "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 4.7,  "drive": "Belt", "pump": "AR Triplex", "dimensions_in": "29 1/4\" W x 49\" L x 35\" H", "weight_lbs": 435},
+  "535SM":  {"gpm": 5,   "psi": 3000, "engine": "18 HP, Vanguard, Electric Start",  "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 4.7,  "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "29 1/4\" W x 49\" L x 35\" H", "weight_lbs": 435},
+  "545SM":  {"gpm": 5,   "psi": 4000, "engine": "18 HP, Vanguard, Electric Start",  "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 4.7,  "drive": "Belt", "pump": "AR Triplex", "dimensions_in": "29 1/4\" W x 49\" L x 35\" H", "weight_lbs": 435},
+  "555SM":  {"gpm": 5,   "psi": 5000, "engine": "CH730, Kohler, Electric Start",    "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 5.75, "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "31 3/4\" W x 49\" L x 35\" H", "weight_lbs": 485},
+  "555SVM": {"gpm": 4.5, "psi": 5000, "engine": "23 HP Vanguard, Electric Start",   "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 5.75, "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "31 3/4\" W x 49\" L x 35\" H", "weight_lbs": 485},
+  "845SM":  {"gpm": 8,   "psi": 4000, "engine": "GX800, Honda EFI Electric Start",  "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 5.75, "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "31 3/4\" W x 49\" L x 35\" H", "weight_lbs": 485},
+  "1035SM": {"gpm": 10,  "psi": 3000, "engine": "GX800, Honda EFI Electric Start",  "hose": "3/8\" x 50'", "wand": "Trigger", "fuel_tank_gal": 5.75, "drive": "Belt", "pump": "GP Triplex", "dimensions_in": "31 3/4\" W x 49\" L x 35\" H", "weight_lbs": 485}
+}

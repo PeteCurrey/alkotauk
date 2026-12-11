@@ -1,0 +1,5 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_Challenger_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026.",
+  "445CSH": {"gpm": 4, "psi": 4000, "hose_length_ft": 50, "engine": "GX390 Honda", "drive": "Direct", "pump": "AR Triplex", "weight_lbs": 155, "dimensions_in": "44\" L x 19.5\" W x 22\" H"},
+  "445CSB": {"gpm": 4, "psi": 4000, "hose_length_ft": 50, "engine": "GX390 Honda", "drive": "Belt",   "pump": "AR Triplex", "weight_lbs": 165, "dimensions_in": "44\" L x 19.5\" W x 22\" H", "_note": "the chart heads this belt drive column '445' rather than 445CSB; the brochure's own photo of the belt drive machine is captioned 445CSBV. Specs taken from the belt drive column, code from the product page."}
+}

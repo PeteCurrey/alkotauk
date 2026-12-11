@@ -1,0 +1,4 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_AX4_Belt_Drive_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. The chart is headed AX4 Direct Drive Series but lists Belt under Drive for every model.",
+  "420AX4": {"gpm": 3.5, "psi": 2000, "btu": 350000, "drive": "Belt", "hp": 5, "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 430, "dimensions_in": "L40\" x W27\" x H46\""}
+}

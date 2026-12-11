@@ -1,0 +1,5 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_DED_Big_Boy_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026.",
+  "5407K":   {"gpm": 5,  "psi": 4000, "engine": "Kubota D902 Water Cooled, Electric Start",  "btu": 550000, "burner_voltage": "115V", "coil": "158' 1/2\" Sch. 80", "coil_length_ft": 158, "coil_size_in": 18, "fuel_tank_gal": 30, "max_temp_f": 210, "chemical": "High Pressure Metering", "pump": "GP Triplex", "dimensions_in": "60\" L x 48\" W x 47\" H", "weight_lbs": 1350},
+  "10307KK": {"gpm": 10, "psi": 3000, "engine": "Kubota D1305 Water Cooled, Electric Start", "btu": 785000, "burner_voltage": "115V", "coil": "337' 3/4\" Sch. 80", "coil_length_ft": 337, "coil_size_in": 24, "fuel_tank_gal": 50, "max_temp_f": 210, "chemical": "High Pressure Metering", "pump": "GP Triplex", "dimensions_in": "64.5\" L x 55.5\" W x 61.5\" H", "weight_lbs": 1560}
+}

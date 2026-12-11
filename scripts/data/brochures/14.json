@@ -1,0 +1,9 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_EN_HN_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Fuel Tank reads '7/7 Gallon', two tanks rather than one capacity, so it is kept verbatim as a spec row rather than mapped to fuel_tank_capacity_gal.",
+  "4405ENS": {"gpm": 4, "psi": 4000, "engine": "18 HP Vanguard (Electric Start)", "coil": "14\" Sch. 80", "btu": 355000, "fuel_tank": "7/7 Gallon", "max_temp_f": 210, "dimensions_in": "22 1/4\" W x 47 1/2\" L x 41 1/8\" H", "weight_lbs": 700},
+  "4405ENL": {"gpm": 4, "psi": 4000, "engine": "18 HP Vanguard (Electric Start)", "coil": "18\" Sch. 80", "btu": 355000, "fuel_tank": "7/7 Gallon", "max_temp_f": 210, "dimensions_in": "22 1/4\" W x 47 1/2\" L x 41 1/8\" H", "weight_lbs": 700},
+  "4405HNS": {"gpm": 4, "psi": 4000, "engine": "GX630 Honda (Electric Start)",    "coil": "14\" Sch. 80", "btu": 355000, "fuel_tank": "7/7 Gallon", "max_temp_f": 210, "dimensions_in": "22 1/4\" W x 47 1/2\" L x 41 1/8\" H", "weight_lbs": 700},
+  "4405HNL": {"gpm": 4, "psi": 4000, "engine": "GX630 Honda (Electric Start)",    "coil": "18\" Sch. 80", "btu": 355000, "fuel_tank": "7/7 Gallon", "max_temp_f": 210, "dimensions_in": "22 1/4\" W x 47 1/2\" L x 41 1/8\" H", "weight_lbs": 700},
+  "5355HNL": {"gpm": 5, "psi": 3500, "engine": "GX630 Honda (Electric Start)",    "coil": "18\" Sch. 80", "btu": 355000, "fuel_tank": "7/7 Gallon", "max_temp_f": 210, "dimensions_in": "22 1/4\" W x 47 1/2\" L x 46 7/8\" H", "weight_lbs": 800},
+  "_7405HNL_not_listed": "The 7405HNL has its own product page on alkota.com and links this brochure, but the brochure's chart has no 7405HNL row. The nearest entry, 7407DNL, is a different model on a Kubota D902 diesel, so nothing was mapped across. 7405HNL keeps its page specs only."
+}

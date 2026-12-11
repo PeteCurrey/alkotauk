@@ -143,7 +143,7 @@ def build(rec):
 
     uk = None
     if bar and lpm:
-        uk = (f'{name} is an Alkota machine built in Alkota, South Dakota and supplied in the '
+        uk = (f'{name} is an Alkota machine built in Alcester, South Dakota and supplied in the '
               f'United Kingdom by Alkota UK. It delivers {bar} bar ({int(psi)} PSI) at '
               f'{lpm} L/min ({gpm} GPM).')
 

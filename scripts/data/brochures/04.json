@@ -1,0 +1,12 @@
+{
+  "_source": "Tech_Data_Hot_Water_Pressure_Washer_X4_Belt_Drive_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Covers the models linked to both 04.pdf and 16.pdf, which are the same chart. In the second and third blocks the chart's own Drive and HP rows are transposed, printing a number under Drive and 'Belt' under HP; read by context, every model in this series is belt drive.",
+  "311X4":     {"gpm": 3,   "psi": 1100, "btu": 273000, "drive": "Belt", "coil": "14\"", "hp": 2.3, "voltage": "115V", "phase": 1, "amps": 20, "weight_lbs": 535, "dimensions_in": "L46\" x W31\" x H49\"", "certification": "UL 1776 Certified"},
+  "330X4":     {"gpm": 3,   "psi": 3000, "btu": 273000, "drive": "Belt", "coil": "14\"", "hp": 6,   "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 555, "dimensions_in": "L46\" x W31\" x H49\"", "certification": "UL 1776 Certified"},
+  "423X4":     {"gpm": 3.7, "psi": 2300, "btu": 350000, "drive": "Belt", "coil": "18\"", "hp": 6,   "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 665, "dimensions_in": "L54\" x W32\" x H49\"", "certification": "UL 1776 Certified"},
+  "425X4":     {"gpm": 3.5, "psi": 2500, "btu": 350000, "drive": "Belt", "coil": "14\"", "hp": 6,   "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 575, "dimensions_in": "L46\" x W31\" x H49\""},
+  "418X4":     {"gpm": 4,   "psi": 1800, "btu": 350000, "drive": "Belt", "coil": "18\"", "hp": 5,   "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 615, "dimensions_in": "L46\" x W31\" x H49\"", "certification": "UL 1776 Certified"},
+  "430X4":     {"gpm": 4,   "psi": 3000, "btu": 350000, "drive": "Belt", "coil": "18\"", "hp": 8,   "voltage": "230V", "phase": 1, "amps": 40, "weight_lbs": 685, "dimensions_in": "L46\" x W31\" x H49\"", "certification": "UL 1776 Certified"},
+  "518X4":     {"gpm": 4.8, "psi": 1800, "btu": 540000, "drive": "Belt", "coil": "18\"", "hp": 6,   "voltage": "230V", "phase": 1, "amps": 30, "weight_lbs": 665, "dimensions_in": "L54\" x W32\" x H49\"", "certification": "UL 1776 Certified"},
+  "530X4-3PH": {"gpm": 4.8, "psi": 3000, "btu": 540000, "drive": "Belt", "coil": "18\"", "hp": 10,  "voltage": "230V", "phase": 3, "amps": 30, "weight_lbs": 745, "dimensions_in": "L54\" x W32\" x H49\"", "certification": "UL 1776 Certified"},
+  "530X4-1PH": {"gpm": 4.8, "psi": 3000, "btu": 540000, "drive": "Belt", "coil": "18\"", "hp": 10,  "voltage": "230V", "phase": 1, "amps": 50, "weight_lbs": 745, "dimensions_in": "L54\" x W32\" x H49\""}
+}

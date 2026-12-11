@@ -1,0 +1,8 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_S_SH_Series_Electric_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Cold water, so no BTU. Dimensions are W x L x H.",
+  "430S": {"gpm": 3.8, "psi": 3000, "hp": 8,  "voltage": "230V", "phase": 1, "amps": 32, "hose": "3/8\" x 50'", "drive": "Belt", "dimensions_in": "29\" W x 49\" L x 32 1/2\" H", "weight_lbs": 400},
+  "520S": {"gpm": 4.8, "psi": 2000, "hp": 6,  "voltage": "230V", "phase": 1, "amps": 24, "hose": "3/8\" x 50'", "drive": "Belt", "dimensions_in": "29\" W x 49\" L x 32 1/2\" H", "weight_lbs": 435},
+  "540S": {"gpm": 5,   "psi": 4000, "hp": 15, "voltage": "230V", "phase": 3, "amps": 36, "hose": "3/8\" x 50'", "drive": "Belt", "dimensions_in": "33\" W x 53\" L x 32 1/2\" H", "weight_lbs": 450},
+  "550S": {"gpm": 5,   "psi": 5000, "hp": 20, "voltage": "230V", "phase": 3, "amps": 48, "hose": "3/8\" x 50'", "drive": "Belt", "dimensions_in": "33\" W x 53\" L x 32 1/2\" H", "weight_lbs": 475},
+  "830S": {"gpm": 8,   "psi": 3000, "hp": 20, "voltage": "230V", "phase": 3, "amps": 48, "hose": "1/2\" x 50'", "drive": "Belt", "dimensions_in": "33\" W x 53\" L x 32 1/2\" H", "weight_lbs": 480}
+}

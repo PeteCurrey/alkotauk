@@ -1,0 +1,11 @@
+{
+  "_source": "Tech_Data_Cold_Water_Pressure_Washer_Wash_Bay_Series_Alkota_12_23.pdf page 2, read visually 11 Dec 2026. Cold water, so no BTU; weight is not published for this series.",
+  "423B":  {"gpm": 3.7, "psi": 2300, "pump": "Triplex, Oil Bath", "hp": 6,  "voltage": "230V", "phase": 1, "dimensions_in": "35\" x 38 1/2\" x 25 1/2\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "518B":  {"gpm": 4.8, "psi": 1800, "pump": "Triplex, Oil Bath", "hp": 6,  "voltage": "230V", "phase": 1, "dimensions_in": "35\" x 38 1/2\" x 25 1/2\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "523B":  {"gpm": 5,   "psi": 2300, "pump": "Triplex, Oil Bath", "hp": 8,  "voltage": "230V", "phase": 1, "dimensions_in": "35\" x 38 1/2\" x 25 1/2\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "540B":  {"gpm": 5,   "psi": 4000, "pump": "Triplex, Oil Bath", "hp": 15, "voltage": "230/460V", "phase": 3, "dimensions_in": "35\" x 38 1/2\" x 25 1/2\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "550B":  {"gpm": 5,   "psi": 5000, "pump": "Triplex, Oil Bath", "hp": 15, "voltage": "230/460V", "phase": 3, "dimensions_in": "35\" x 38 1/2\" x 25 1/2\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "730B":  {"gpm": 7,   "psi": 3000, "pump": "Triplex, Oil Bath", "hp": 15, "voltage": "230/460V", "phase": 3, "dimensions_in": "38 1/2\" x 41\" x 31\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "825B":  {"gpm": 8,   "psi": 2500, "pump": "Triplex, Oil Bath", "hp": 15, "voltage": "230/460V", "phase": 3, "dimensions_in": "38 1/2\" x 41\" x 31\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"},
+  "1020B": {"gpm": 10,  "psi": 2000, "pump": "Triplex, Oil Bath", "hp": 15, "voltage": "230/460V", "phase": 3, "dimensions_in": "38 1/2\" x 41\" x 31\"", "chemical": "Precise Metered", "float_tank": "Stainless Steel, standard"}
+}

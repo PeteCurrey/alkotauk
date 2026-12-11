@@ -64,3 +64,32 @@ The clearest commercial finding: the UK site sells 22 parts washers and no parts
 - **Brochure extraction.** Phase, amperage, weight, dimensions, BTU, pump and coil data for the 68 new machines are in the linked series brochures and still need extracting.
 - **Editorial pass on 8 models.** 219CSE, 4208, 122, 122X4, 240, 240EN and the 20151 and 20152 trailers carry imperial figures inside body copy with no metric equivalent, for example "230-460 Gallons of Water" and "250 to 400 PSI". That is prose, so it needs writing rather than a converter. The same records carry stray whitespace runs and, on model 122, a legend and model table pasted into the description field.
 - Everything still listed in [the December 9 change log](2026-12-09-changes.md).
+
+## 6. Brochure specifications added (11 December, second pass)
+
+The 68 imported machines were missing phase, amperage, motor power, BTU, weight, dimensions, pump and coil, because alkota.com does not publish those on its product pages. They are in the series brochure PDF each page links. 16 brochures cover all 68 machines.
+
+Extracting the text from those PDFs scrambles the column alignment, which is how another model's figures get attached to a machine, so each specification chart was rendered and **read visually**, then transcribed into `scripts/data/brochures/*.json` with its source brochure and date recorded. `scripts/apply-brochure-specs.py` applies them.
+
+**65 of 68 machines updated, 682 fields filled.** Metric pairs computed with exact factors: 0 conversion errors. Dimensions parse mixed fractions, so `38 1/2" x 41" x 31"` becomes `978 x 1041 x 787 mm`.
+
+Coverage reflects what each machine actually has rather than what could be guessed: 44 now carry motor power, 37 phase, 31 BTU and coil type, 29 amperage and pump type, 57 weight, 65 dimensions, 21 engine details. Cold water machines have no BTU, engine driven machines have no phase or amperage, and electric machines have no engine, so the gaps are the data being accurate.
+
+### Three machines deliberately left alone
+
+Each links a brochure whose chart has no row for its model code, and in each case the nearest row is a different machine:
+
+- **7405HNL**: the EN/HN chart's nearest entry is the 7407DNL, a different machine on a Kubota D902 diesel.
+- **537SK**: the SG Diesel chart lists a 537S. Both are 5 GPM at 3500 PSI, but the catalogue already holds a separate 537S, so they are not assumed to be the same machine.
+- **5305EAD**: the GED 12V chart lists a 5355EAD. Both are 5 GPM at 3500 PSI, and again the catalogue already holds a 5355EAD. **Worth checking whether 5305EAD is a real model or whether this new record duplicates the 5355EAD already listed.**
+
+### Two disagreements between a product page and its own brochure
+
+The page value is kept, because that is what the live US listing states, and both are recorded in `upstream_data.spec_conflicts` for someone to settle with Alkota:
+
+| Model | Brochure | Product page |
+|---|---|---|
+| 4231 | 3.7 GPM | 4 GPM |
+| 4258 | 4.0 GPM | 3.5 GPM |
+
+Alkota also publishes two editions of the Gas Fired chart with different figures for the same models: the 2021 edition gives the 8251 660,000 BTU and 69x31x65, the 2024 edition gives 620,000 BTU and 70x33x65. Each record follows the brochure its own product page links, which for the 8251 is the 2021 sheet.

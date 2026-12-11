@@ -1,15 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { verifyToken, COOKIE_NAME } from '@/lib/auth';
+import { supabaseUrl, serviceKey } from '@/lib/supabase/service-config';
 
 export const dynamic = 'force-dynamic';
-
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  'https://xohftjaohhkwgxdnouoo.supabase.co';
-const SERVICE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhvaGZ0amFvaGhrd2d4ZG5vdW9vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDg2NzU5MywiZXhwIjoyMDkwNDQzNTkzfQ.65YGsr1ZbSgECaM0nUZ8-sJR7lezQPd7xWxwTDirZD4';
 
 async function requireAdmin(req: NextRequest): Promise<boolean> {
   const token = req.cookies.get(COOKIE_NAME)?.value;
@@ -19,7 +13,7 @@ async function requireAdmin(req: NextRequest): Promise<boolean> {
 }
 
 function getClient() {
-  return createClient(SUPABASE_URL, SERVICE_KEY, {
+  return createClient(supabaseUrl(), serviceKey(), {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 }

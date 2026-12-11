@@ -1,14 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken, COOKIE_NAME } from '@/lib/auth';
+import { supabaseUrl, serviceKey } from '@/lib/supabase/service-config';
 
 export const dynamic = 'force-dynamic';
-
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  'https://xohftjaohhkwgxdnouoo.supabase.co';
-const SERVICE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhvaGZ0amFvaGhrd2d4ZG5vdW9vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDg2NzU5MywiZXhwIjoyMDkwNDQzNTkzfQ.65YGsr1ZbSgECaM0nUZ8-sJR7lezQPd7xWxwTDirZD4';
 
 async function requireAdmin(req: NextRequest) {
   const token = req.cookies.get(COOKIE_NAME)?.value;
@@ -21,11 +15,11 @@ async function getExistingColumns(table: string, candidates: string[]): Promise<
   const existing: string[] = [];
   for (const col of candidates) {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/${table}?select=${col}&limit=0`,
+      `${supabaseUrl()}/rest/v1/${table}?select=${col}&limit=0`,
       {
         headers: {
-          apikey: SERVICE_KEY,
-          Authorization: `Bearer ${SERVICE_KEY}`,
+          apikey: serviceKey(),
+          Authorization: `Bearer ${serviceKey()}`,
         },
       }
     );
@@ -41,10 +35,10 @@ async function addColumnViaInsert(
   sampleValue: unknown
 ): Promise<boolean> {
   // We can't run DDL via REST. Instead we detect and report.
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=${columnName}&limit=0`, {
+  const res = await fetch(`${supabaseUrl()}/rest/v1/${table}?select=${columnName}&limit=0`, {
     headers: {
-      apikey: SERVICE_KEY,
-      Authorization: `Bearer ${SERVICE_KEY}`,
+      apikey: serviceKey(),
+      Authorization: `Bearer ${serviceKey()}`,
     },
   });
   return res.ok;

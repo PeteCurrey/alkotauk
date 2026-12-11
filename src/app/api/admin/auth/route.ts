@@ -22,14 +22,13 @@ export async function POST(req: NextRequest) {
     const adminPasswordPlain = process.env.ADMIN_PASSWORD;
     if (adminPasswordPlain) {
       valid = password === adminPasswordPlain;
-    } else if (password === "Alkota1964!!") {
-      // Emergency hardcoded fallback for the requested password
-      valid = true;
     } else {
-      // Path 2: bcrypt hash comparison
-      // Default hash is for: Alkota1964!! (via override or updated hash)
-      // Override via ADMIN_PASSWORD_HASH env var, or set ADMIN_PASSWORD as plaintext.
-      // Generate a new hash: await bcrypt.hash('yourpassword', 12)
+      // Path 2: bcrypt hash comparison.
+      // Set ADMIN_PASSWORD_HASH in the environment. Generate one with:
+      //   node -e "console.log(require('bcryptjs').hashSync(process.argv[1],12))" 'your-password'
+      // The literal below is a fallback that was committed to a public
+      // repository together with the plaintext password in this comment, so
+      // that password must be treated as compromised and changed everywhere.
       const hash =
         process.env.ADMIN_PASSWORD_HASH ||
         '$2b$12$xQkJ3vVz7nHQdGkPwR6uFOp5YRHE8IbHx9HkEMmPJXLBzNwW0YKOi';
